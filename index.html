@@ -1,0 +1,1573 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="İngilis dilində Past, Present və Future Simple zamanlarında cümlə qurmağı öyrədən pulsuz platforma.">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Üç Zaman</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: sticky header with a three-dot timeline mark + tab nav; one centred column (max 1100px);
+   colour = tense (past blue, present green, future amber) and nothing else. */
+:root{
+  --bg:#f2f5f4; --surface:#ffffff; --sunk:#e8eeeb; --ink:#13201b; --muted:#56665f; --line:#d6dfdb;
+  --past:#3c5cae; --present:#1b8053; --future:#a8680a;
+  --past-soft:#e4e9f7; --present-soft:#dcf0e5; --future-soft:#f6ead5;
+  --good:#1b8053; --good-soft:#dcf0e5; --bad:#b93d0b; --bad-soft:#fbe4d8;
+  --f-display:"Rubik", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --r:14px;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0d1412; --surface:#141e1a; --sunk:#1a2622; --ink:#e3ebe7; --muted:#92a39c; --line:#26342f;
+  --past:#8ea7f2; --present:#55c690; --future:#f0b44e;
+  --past-soft:#1b2440; --present-soft:#133021; --future-soft:#33270f;
+  --good:#55c690; --good-soft:#133021; --bad:#f2905f; --bad-soft:#3a1f12; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0d1412; --surface:#141e1a; --sunk:#1a2622; --ink:#e3ebe7; --muted:#92a39c; --line:#26342f;
+  --past:#8ea7f2; --present:#55c690; --future:#f0b44e;
+  --past-soft:#1b2440; --present-soft:#133021; --future-soft:#33270f;
+  --good:#55c690; --good-soft:#133021; --bad:#f2905f; --bad-soft:#3a1f12; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{background:var(--bg)}
+body{color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+h1,h2,h3,h4{font-family:var(--f-display);line-height:1.15;margin:0;text-wrap:balance;letter-spacing:-.01em}
+p{margin:0}
+a{color:var(--present);font-weight:600}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--present);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.t-past{--tc:var(--past);--ts:var(--past-soft)}
+.t-present{--tc:var(--present);--ts:var(--present-soft)}
+.t-future{--tc:var(--future);--ts:var(--future-soft)}
+
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--surface);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:16px;padding-block:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);margin-right:auto}
+.mark{display:flex;align-items:center;gap:0}
+.mark i{width:10px;height:10px;border-radius:50%;display:block}
+.mark b{width:12px;height:2px;background:var(--line);display:block}
+.mark .m1{background:var(--past)} .mark .m2{background:var(--present);width:14px;height:14px} .mark .m3{background:var(--future)}
+.brand h1{font-size:20px;font-weight:800}
+.brand small{display:block;font-size:11.5px;color:var(--muted);font-weight:500;letter-spacing:.02em}
+.stats{display:flex;gap:8px;font-size:13px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:var(--sunk);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill em{font-style:normal;color:var(--muted);font-weight:500}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;width:100%;margin-bottom:-11px}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{background:none;border:0;padding:9px 12px 11px;font-weight:600;color:var(--muted);border-bottom:3px solid transparent;white-space:nowrap}
+nav.tabs button[aria-current="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+nav.tabs button:hover{color:var(--ink)}
+
+main{padding-block:28px 64px}
+.view{display:flex;flex-direction:column;gap:36px}
+.eyebrow{font-size:12px;letter-spacing:.09em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+.lead{color:var(--muted);max-width:62ch}
+.sec-head{display:flex;flex-direction:column;gap:6px}
+.sec-head h2{font-size:clamp(22px,3vw,28px);font-weight:700}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--surface);padding:9px 14px;border-radius:10px;font-weight:600;font-size:14px}
+.btn:hover{background:var(--sunk)}
+.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.primary:hover{opacity:.9}
+.btn.sm{padding:6px 10px;font-size:13px}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.icon-btn{border:0;background:transparent;color:var(--muted);width:32px;height:32px;border-radius:8px;display:inline-grid;place-items:center;flex:none}
+.icon-btn:hover{background:var(--sunk);color:var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:center}
+.hero h2{font-size:clamp(28px,4.6vw,46px);font-weight:800;letter-spacing:-.02em}
+.hero h2 span{white-space:nowrap}
+.hero .lead{margin-top:12px;font-size:16px}
+.hero .row{margin-top:20px}
+.timeline{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px 18px 18px}
+.tl-track{position:relative;display:grid;grid-template-columns:1fr 1fr 1fr;text-align:center}
+.tl-track::before{content:"";position:absolute;left:4%;right:4%;top:11px;height:2px;background:linear-gradient(90deg,var(--past),var(--present),var(--future))}
+.tl-pt{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px}
+.tl-pt i{width:24px;height:24px;border-radius:50%;background:var(--surface);border:4px solid var(--tc);display:block}
+.tl-pt.t-present i{background:var(--tc)}
+.tl-pt b{font-family:var(--f-display);font-size:15px}
+.tl-pt small{font-size:12px;color:var(--muted)}
+.tl-ex{margin-top:18px;display:grid;gap:8px}
+.tl-ex div{display:flex;justify-content:space-between;gap:10px;padding:8px 12px;border-radius:10px;background:var(--ts);font-size:14px;flex-wrap:wrap}
+.tl-ex span:last-child{color:var(--muted)}
+
+/* tense panels */
+.tenses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tense{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.tense header{display:flex;flex-direction:column;gap:4px}
+.tense header .chip{align-self:flex-start}
+.tense h3{font-size:22px;font-weight:700;color:var(--tc)}
+.tense h3 + p{color:var(--muted);font-size:14px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:999px;background:var(--ts);color:var(--tc);font-size:12px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+.block h4{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-family:var(--f-body);font-weight:700;margin-bottom:8px}
+.formula{display:grid;gap:6px}
+.formula div{display:grid;grid-template-columns:26px 1fr;gap:8px;align-items:baseline;font-family:var(--f-mono);font-size:13px;padding:7px 10px;border-radius:8px;background:var(--sunk)}
+.formula b{color:var(--tc);font-size:15px}
+.formula code{font-family:inherit;white-space:normal}
+.formula .k{color:var(--tc);font-weight:700}
+.signals{display:flex;flex-wrap:wrap;gap:6px}
+.signals span{font-size:13px;padding:3px 9px;border-radius:7px;border:1px solid var(--line)}
+.rule-list{display:grid;gap:6px;font-size:14px;margin:0;padding-left:18px}
+.mistake{display:grid;gap:4px;font-size:14px}
+.mistake .no{color:var(--bad);text-decoration:line-through;text-decoration-thickness:1.5px}
+.mistake .yes{color:var(--good);font-weight:600}
+.live{display:grid;gap:6px}
+
+/* sentence rows */
+.sent{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);min-width:0}
+.sent .body{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.sent .en{font-size:15.5px;font-weight:500;overflow-wrap:anywhere}
+.sent .az{font-size:13.5px;color:var(--muted);overflow-wrap:anywhere}
+.sent .az.veil{filter:blur(5px);cursor:pointer;user-select:none}
+.sent .chip{margin-top:2px}
+.sent.flat{background:var(--sunk);border-color:transparent}
+.r-aux{color:var(--tc);font-weight:700}
+.r-v{color:var(--tc);font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.r-t{font-style:italic;color:var(--muted)}
+
+/* tables */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+thead th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--sunk)}
+th.t-past,th.t-present,th.t-future{color:var(--tc)}
+td .r-aux,td .r-v{white-space:nowrap}
+
+/* methods */
+.methods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;counter-reset:m}
+.method{padding:18px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column;gap:8px;min-width:0}
+.method h3{font-size:17px;font-weight:700}
+.method p{font-size:14px;color:var(--muted)}
+.method .btn{align-self:flex-start;margin-top:auto}
+
+details.irr{border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+details.irr summary{cursor:pointer;padding:16px 18px;font-weight:700;font-family:var(--f-display);font-size:17px}
+details.irr .tbl-wrap{border:0;border-top:1px solid var(--line);border-radius:0 0 var(--r) var(--r);max-height:420px;overflow:auto}
+.irr td:nth-child(2){color:var(--past);font-weight:700}
+
+/* machine */
+.machine{display:grid;gap:18px}
+.controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:10px;align-items:end;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+label.f{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;min-width:0}
+select,input[type=text],textarea{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 10px;width:100%;min-width:0;text-transform:none;letter-spacing:0;font-weight:500}
+textarea{resize:vertical;min-height:44px}
+.chk{display:inline-flex;gap:8px;align-items:center;font-size:14px;font-weight:500;cursor:pointer}
+.grid9{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:10px;align-items:stretch}
+.grid9 .hd{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:4px 2px;align-self:end}
+.grid9 .rowhd{writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--f-display);font-weight:700;color:var(--tc);display:flex;align-items:center;justify-content:center;padding:0 4px;font-size:14px}
+.grid9 .cell{background:var(--ts);border-radius:12px;padding:12px;display:flex;gap:8px;min-width:0}
+.grid9 .cell .body{flex:1;min-width:0}
+.grid9 .cell .en{font-weight:500;overflow-wrap:anywhere}
+.grid9 .cell .az{font-size:13px;color:var(--muted);margin-top:4px;overflow-wrap:anywhere}
+.az-note{font-size:13.5px;color:var(--muted)}
+
+/* bank */
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.seg{display:inline-flex;background:var(--sunk);padding:3px;border-radius:10px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;padding:6px 11px;border-radius:8px;font-size:13.5px;font-weight:600;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.bank-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.big-num{font-family:var(--f-display);font-weight:800;font-variant-numeric:tabular-nums}
+
+/* games */
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.game-card{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:8px;min-height:150px;transition:transform .15s,border-color .15s}
+.game-card:hover{transform:translateY(-2px);border-color:var(--ink)}
+.game-card h3{font-size:18px;font-weight:700}
+.game-card p{font-size:14px;color:var(--muted)}
+.game-card .meta{margin-top:auto;display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);font-weight:600}
+.gtag{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.stage{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:18px;max-width:760px;width:100%;margin:0 auto}
+.hud{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.hud h3{font-size:18px;margin-right:auto}
+.timer{height:6px;border-radius:6px;background:var(--sunk);overflow:hidden}
+.timer i{display:block;height:100%;background:var(--ink);transition:width 1s linear}
+.prompt{display:flex;flex-direction:column;gap:8px}
+.prompt .q{font-size:clamp(19px,3vw,24px);font-weight:600;font-family:var(--f-display);line-height:1.3;overflow-wrap:anywhere}
+.prompt .hint{color:var(--muted);font-size:14.5px}
+.prompt .task{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.blank{display:inline-block;min-width:80px;border-bottom:3px solid var(--ink);margin:0 4px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opts.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opt{text-align:left;padding:13px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);font-size:15.5px;font-weight:500;display:flex;gap:10px;align-items:baseline;overflow-wrap:anywhere;min-width:0}
+.opt kbd{font-family:var(--f-mono);font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:0 5px;flex:none}
+.opt:hover:not([disabled]){border-color:var(--ink)}
+.opt.ok{border-color:var(--good);background:var(--good-soft)}
+.opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.opt[disabled]{cursor:default}
+.opt.tense-opt{justify-content:center;text-align:center;font-family:var(--f-display);font-weight:700;color:var(--tc);background:var(--ts);border-color:transparent;flex-direction:column;align-items:center;gap:2px}
+.opt.tense-opt small{font-family:var(--f-body);font-weight:500;color:var(--muted);font-size:12px}
+.opt.tense-opt.ok{border-color:var(--good)} .opt.tense-opt.no{border-color:var(--bad)}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;min-height:50px}
+.answer-line{min-height:58px;padding:10px;border-radius:12px;border:1.5px dashed var(--line);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tile{padding:8px 12px;border-radius:9px;border:1.5px solid var(--line);background:var(--bg);font-weight:600;font-size:15.5px}
+.tile:hover{border-color:var(--ink)}
+.tile.used{visibility:hidden}
+.answer-line .tile{background:var(--surface)}
+.fb{border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.fb.good{background:var(--good-soft)} .fb.bad{background:var(--bad-soft)}
+.fb strong{font-family:var(--f-display);font-size:17px}
+.fb.good strong{color:var(--good)} .fb.bad strong{color:var(--bad)}
+.fb .en{font-weight:600;font-size:16px}
+.fb .az{color:var(--muted);font-size:14px}
+.fb .tip{font-size:14px}
+.fb .row{margin-top:4px}
+.end{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding-block:18px}
+.end .big-num{font-size:64px;line-height:1}
+.end p{color:var(--muted)}
+
+/* quizzes */
+.qbar{height:6px;border-radius:6px;background:var(--sunk);overflow:hidden}
+.qbar i{display:block;height:100%;background:var(--present);transition:width .3s}
+.type-row{display:flex;gap:8px}
+.type-row input{font-size:17px;font-weight:600}
+.type-row input.ok{border-color:var(--good);background:var(--good-soft)}
+.type-row input.no{border-color:var(--bad);background:var(--bad-soft)}
+.hint-verb{color:var(--muted);font-weight:500}
+.bars{display:grid;gap:10px;width:100%}
+.bars .b{display:grid;grid-template-columns:120px 1fr 52px;gap:10px;align-items:center;font-size:14px}
+.bars .b b{color:var(--tc);font-family:var(--f-display)}
+.bars .track{height:10px;border-radius:10px;background:var(--sunk);overflow:hidden}
+.bars .track i{display:block;height:100%;background:var(--tc);border-radius:10px}
+.bars .b span{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+.mlist{display:grid;gap:8px}
+.mitem{padding:12px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line);display:grid;gap:3px;font-size:14px;min-width:0;overflow-wrap:anywhere}
+.mitem .qq{font-weight:600;font-size:15px}
+.mitem .yours{color:var(--bad)}
+.mitem .right{color:var(--good);font-weight:600}
+.mitem .why{color:var(--muted)}
+.ai-quiz{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:grid;gap:12px}
+.ai-quiz .controls2{display:grid;grid-template-columns:2fr 1fr auto;gap:10px;align-items:end}
+@media (max-width:640px){.ai-quiz .controls2{grid-template-columns:1fr}.bars .b{grid-template-columns:90px 1fr 44px}}
+
+/* tutor */
+.tutor{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);display:flex;flex-direction:column;min-width:0}
+.panel-head{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.panel-head .seg{margin-right:auto}
+.status{font-size:12.5px;color:var(--muted);display:inline-flex;align-items:center;gap:6px}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--muted);display:block}
+.status.on i{background:var(--good)} .status.off i{background:var(--bad)}
+.chat{height:min(56vh,520px);overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:86%;padding:10px 13px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14.5px}
+.msg.me{align-self:flex-end;background:var(--ink);color:var(--bg);border-bottom-right-radius:4px}
+.msg.ai{align-self:flex-start;background:var(--sunk);border-bottom-left-radius:4px}
+.msg.ai.wait{color:var(--muted);font-style:italic}
+.msg .say{margin-top:6px}
+.composer{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);align-items:flex-end}
+.composer textarea{flex:1}
+.side{display:flex;flex-direction:column;gap:14px;min-width:0}
+.side .panel{padding:16px;gap:10px}
+.side h3{font-size:16px;font-weight:700}
+.quick{display:flex;flex-direction:column;gap:6px}
+.quick button{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 11px;font-size:13.5px}
+.quick button:hover{border-color:var(--ink)}
+.diary{display:grid;gap:8px}
+.diary label{font-size:12.5px;font-weight:700;display:flex;flex-direction:column;gap:4px;color:var(--tc)}
+.unavail{padding:18px;font-size:14px;color:var(--muted)}
+.call{padding:22px 16px;display:flex;flex-direction:column;align-items:center;gap:16px;min-height:min(56vh,520px)}
+.orb{width:132px;height:132px;border-radius:50%;display:grid;place-items:center;background:var(--sunk);position:relative;flex:none}
+.orb::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid var(--line)}
+.orb.speaking{background:var(--present-soft)} .orb.speaking::after{border-color:var(--present);animation:pulse 1.4s ease-in-out infinite}
+.orb.listening{background:var(--future-soft)} .orb.listening::after{border-color:var(--future);animation:pulse 1s ease-in-out infinite}
+.orb.thinking::after{border-color:var(--past);border-style:dashed;animation:spin 3s linear infinite}
+.orb svg{width:46px;height:46px;color:var(--ink)}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.08);opacity:.5}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.call-state{font-family:var(--f-display);font-weight:700;font-size:18px;text-align:center}
+.partial{min-height:22px;color:var(--muted);font-style:italic;text-align:center;max-width:52ch}
+.transcript{width:100%;max-height:220px;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
+.mic{width:64px;height:64px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);display:grid;place-items:center}
+.mic.on{background:var(--bad)}
+.mic svg{width:26px;height:26px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:999px;font-weight:600;font-size:14px;z-index:20}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .tenses,.methods{grid-template-columns:1fr}
+  .controls{grid-template-columns:1fr 1fr}
+  .tutor{grid-template-columns:1fr}
+  .bank-list{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .grid9{grid-template-columns:1fr}
+  .grid9 .hd{display:none}
+  .grid9 .rowhd{writing-mode:horizontal-tb;transform:none;justify-content:flex-start;padding:10px 2px 0}
+  .opts,.opts.three{grid-template-columns:1fr}
+  .brand small{display:none}
+  .controls{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#learn" aria-label="Üç Zaman – ana səhifə">
+      <span class="mark" aria-hidden="true"><i class="m1"></i><b></b><i class="m2"></i><b></b><i class="m3"></i></span>
+      <span><h1>Üç Zaman</h1><small>Past · Present · Future Simple</small></span>
+    </a>
+    <div class="stats">
+      <span class="pill" title="Toplanmış xal"><em>XP</em> <span id="xp">0</span></span>
+      <span class="pill" title="Ardıcıl günlər"><em>Seriya</em> <span id="streak">0</span> gün</span>
+    </div>
+    <nav class="tabs" aria-label="Bölmələr">
+      <button data-go="learn">Dərslər</button>
+      <button data-go="machine">Cümlə maşını</button>
+      <button data-go="games">Oyunlar</button>
+      <button data-go="quiz">Testlər</button>
+      <button data-go="bank">Nümunələr</button>
+      <button data-go="tutor">AI müəllim</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ============ LEARN ============ -->
+<section class="view" id="v-learn" data-view="learn">
+  <div class="hero">
+    <div>
+      <p class="eyebrow">Sıfırdan başlayanlar üçün</p>
+      <h2>Bir cümlə, <span>üç zaman,</span> doqquz forma.</h2>
+      <p class="lead">İngilis dilində cümlə qurmaq bir düsturdur. Mübtəda + fel + qalan hissə. Zaman dəyişəndə yalnız fel hissəsi dəyişir. Burada düsturu öyrənir, <b id="countHero">minlərlə</b> hazır cümlə ilə məşq edir, oyunlarla möhkəmləndirir və AI müəllimlə danışırsan.</p>
+      <div class="row">
+        <button class="btn primary" data-go="games">Oyuna başla</button>
+        <button class="btn" data-quiz="level">Səviyyəni yoxla</button>
+        <button class="btn" data-go="machine">Cümlə maşınını aç</button>
+        <button class="btn" data-go="tutor">AI ilə danış</button>
+      </div>
+    </div>
+    <div class="timeline" aria-label="Zaman xətti">
+      <div class="tl-track">
+        <div class="tl-pt t-past"><i></i><b>Keçmiş</b><small>Past Simple</small></div>
+        <div class="tl-pt t-present"><i></i><b>İndi / adətən</b><small>Present Simple</small></div>
+        <div class="tl-pt t-future"><i></i><b>Gələcək</b><small>Future Simple</small></div>
+      </div>
+      <div class="tl-ex">
+        <div class="t-past"><span>I <span class="r-v">played</span> football yesterday.</span><span>Dünən futbol oynadım.</span></div>
+        <div class="t-present"><span>I <span class="r-v">play</span> football every day.</span><span>Hər gün futbol oynayıram.</span></div>
+        <div class="t-future"><span>I <span class="r-aux">will</span> <span class="r-v">play</span> football tomorrow.</span><span>Sabah futbol oynayacağam.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-head">
+    <p class="eyebrow">Addım 1 · Düstur</p>
+    <h2>Hər zamanın öz düsturu var</h2>
+    <p class="lead">V1 felin əsas formasıdır (go, play). V2 keçmiş formasıdır (went, played). Rəngli hissə zamanı göstərən hissədir.</p>
+  </div>
+  <div class="tenses" id="tenseCards"></div>
+
+  <div class="sec-head">
+    <p class="eyebrow">Addım 2 · Müqayisə</p>
+    <h2>Üç zaman bir baxışda</h2>
+  </div>
+  <div class="tbl-wrap"><table id="compare"></table></div>
+
+  <div class="sec-head">
+    <p class="eyebrow">Körpü metodu</p>
+    <h2>Azərbaycan dilindəki şəkilçilərlə tanı</h2>
+    <p class="lead">Azərbaycan dilində zamanı fel sonundakı şəkilçi göstərir. İngilis dilində isə köməkçi söz (do, did, will) və ya felin forması göstərir. Şəkilçini görən kimi ingilis düsturunu xatırla.</p>
+  </div>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Azərbaycanca</th><th>Şəkilçi</th><th>İngiliscə</th><th>Düstur</th></tr></thead>
+    <tbody>
+      <tr class="t-present"><td>oxu<b class="r-aux">yur</b>am</td><td>-ır, -ir, -ur, -ür</td><td>I <span class="r-v">read</span> / he <span class="r-v">reads</span></td><td><span class="chip">Present Simple</span></td></tr>
+      <tr class="t-present"><td>oxu<b class="r-aux">mur</b>am</td><td>-mır, -mir…</td><td>I <span class="r-aux">don't</span> read</td><td><span class="chip">don't / doesn't + V1</span></td></tr>
+      <tr class="t-past"><td>oxu<b class="r-aux">du</b>m</td><td>-dı, -di, -du, -dü</td><td>I <span class="r-v">read</span> (red), I <span class="r-v">played</span></td><td><span class="chip">V2</span></td></tr>
+      <tr class="t-past"><td>oxu<b class="r-aux">ma</b>dım</td><td>-madı, -mədi</td><td>I <span class="r-aux">didn't</span> read</td><td><span class="chip">didn't + V1</span></td></tr>
+      <tr class="t-future"><td>oxu<b class="r-aux">yacağ</b>am</td><td>-acaq, -əcək</td><td>I <span class="r-aux">will</span> read</td><td><span class="chip">will + V1</span></td></tr>
+      <tr class="t-future"><td>oxu<b class="r-aux">mayacağ</b>am</td><td>-mayacaq, -məyəcək</td><td>I <span class="r-aux">won't</span> read</td><td><span class="chip">won't + V1</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="sec-head">
+    <p class="eyebrow">Addım 3 · Metodlar</p>
+    <h2>Necə öyrənməli: 6 metod</h2>
+    <p class="lead">Hər gün 15–20 dəqiqə kifayətdir. Ardıcıllıq: düsturu oxu, maşında 9 formanı gör, 2 oyun oyna, sonda AI ilə 5 dəqiqə danış.</p>
+  </div>
+  <div class="methods">
+    <div class="method"><h3>9 forma metodu</h3><p>Bir cümlə götür və onu 3 zamanda, 3 formada (+, −, ?) de. "I play football" cümləsindən 9 cümlə alınır. Beynin düsturu avtomatik görməyə başlayır.</p><button class="btn sm" data-go="machine">Cümlə maşını</button></div>
+    <div class="method"><h3>Siqnal sözlər</h3><p>yesterday, ago, last → Past. every day, usually → Present. tomorrow, next, soon → Future. Əvvəl zaman sözünü tap, sonra feli seç.</p><button class="btn sm" data-game="radar">Zaman radarı</button></div>
+    <div class="method"><h3>Səhv ovçusu</h3><p>Ən çox edilən səhvləri tanımaq düzünü yadda saxlamaqdan daha sürətli öyrədir: "He go", "didn't went", "will goes".</p><button class="btn sm" data-game="hunt">Səhvi tap</button></div>
+    <div class="method"><h3>Tərcümə körpüsü</h3><p>Azərbaycanca cümləni gör, şəkilçidən zamanı tanı, ingiliscəsini söz-söz qur. Ana dilindən başlamaq qorxunu azaldır.</p><button class="btn sm" data-game="build">Cümlə qur</button></div>
+    <div class="method"><h3>3 cümləlik gündəlik</h3><p>Hər axşam 3 cümlə yaz: dünən nə etdin, adətən nə edirsən, sabah nə edəcəksən. AI müəllim səhvlərini düzəldir.</p><button class="btn sm" data-go="tutor">Gündəlik yaz</button></div>
+    <div class="method"><h3>Kölgə (shadowing)</h3><p>Cümləni dinlə və eyni tempdə ucadan təkrar et. Səsli zəng rejimində müəllimlə canlı danış, cavabını səslə ver.</p><button class="btn sm" data-go="bank">Dinlə və təkrar et</button></div>
+  </div>
+
+  <details class="irr">
+    <summary>Düzgün olmayan fellər cədvəli (<span id="irrCount"></span> fel)</summary>
+    <div class="tbl-wrap"><table class="irr"><thead><tr><th>V1 (əsas)</th><th>V2 (keçmiş)</th><th>Mənası</th><th></th></tr></thead><tbody id="irrBody"></tbody></table></div>
+  </details>
+</section>
+
+<!-- ============ MACHINE ============ -->
+<section class="view" id="v-machine" data-view="machine" hidden>
+  <div class="sec-head">
+    <p class="eyebrow">9 forma metodu</p>
+    <h2>Cümlə maşını</h2>
+    <p class="lead">Mübtədanı, feli və obyekti seç. Maşın eyni cümləni üç zamanda və üç formada qurur. Rəngli sözlərə bax: yalnız onlar dəyişir.</p>
+  </div>
+  <div class="machine">
+    <div class="controls">
+      <label class="f" for="mSubj">Kim?<select id="mSubj"></select></label>
+      <label class="f" for="mVerb">Fel<select id="mVerb"></select></label>
+      <label class="f" for="mObj">Nə? Harada?<select id="mObj"></select></label>
+      <label class="f" for="mTime">Zaman sözləri<select id="mTime"><option value="1">Göstər</option><option value="0">Gizlət</option></select></label>
+      <button class="btn primary" id="mRand">Təsadüfi</button>
+    </div>
+    <div class="grid9" id="grid9"></div>
+    <p class="az-note">Qeyd: Azərbaycan dilində "o" həm "he", həm də "she" deməkdir. İngilis dilində "you" həm "sən", həm "siz"dir; burada "sən" kimi tərcümə olunub.</p>
+  </div>
+</section>
+
+<!-- ============ GAMES ============ -->
+<section class="view" id="v-games" data-view="games" hidden>
+  <div id="gameMenu" class="view">
+    <div class="sec-head">
+      <p class="eyebrow">Məşq</p>
+      <h2>Oyunlar</h2>
+      <p class="lead">Hər oyun minlərlə cümlədən təsadüfi seçir, ona görə eyni sual az təkrarlanır. Düzgün cavab +10 XP, ardıcıl düzgün cavab əlavə bonus verir.</p>
+    </div>
+    <div class="games" id="gameGrid"></div>
+  </div>
+  <div id="gameStage" hidden></div>
+</section>
+
+<!-- ============ QUIZ ============ -->
+<section class="view" id="v-quiz" data-view="quiz" hidden>
+  <div id="quizMenu" class="view">
+    <div class="sec-head">
+      <p class="eyebrow">Yoxlama</p>
+      <h2>Testlər</h2>
+      <p class="lead">Testlərdə vaxt məhdudiyyəti yoxdur. Hər cavabdan sonra izah görürsən. Sonda faizini, hansı zamanda zəif olduğunu və bütün səhvlərinin siyahısını alırsan. Səhvləri ayrıca təkrar edə bilərsən. Hər dəfə yeni suallar yaranır.</p>
+    </div>
+    <div class="games" id="quizGrid"></div>
+    <div class="ai-quiz">
+      <div class="sec-head"><h3 style="font-size:18px">AI ilə yeni test yarat</h3><p class="az-note">İstədiyin mövzunu yaz, AI müəllim 10 suallıq test hazırlasın.</p></div>
+      <div class="controls2">
+        <label class="f" for="aiTopic">Mövzu<input type="text" id="aiTopic" placeholder="məs: futbol, səyahət, ailə, iş müsahibəsi"></label>
+        <label class="f" for="aiTense">Zaman<select id="aiTense"><option value="all three tenses mixed">Qarışıq</option><option value="Present Simple only">Present Simple</option><option value="Past Simple only">Past Simple</option><option value="Future Simple only">Future Simple</option></select></label>
+        <button class="btn primary" id="aiQuizBtn">Test yarat</button>
+      </div>
+      <p class="az-note" id="aiQuizNote"></p>
+    </div>
+  </div>
+  <div id="quizStage" hidden></div>
+</section>
+
+<!-- ============ BANK ============ -->
+<section class="view" id="v-bank" data-view="bank" hidden>
+  <div class="sec-head">
+    <p class="eyebrow">Nümunə bankı</p>
+    <h2><span class="big-num" id="countBank"></span> mümkün cümlə</h2>
+    <p class="lead">Süzgəci seç, tərcüməni gizlət və özünü yoxla: ingiliscəni oxu, mənasını de, sonra bulanıq yazıya toxunub yoxla. Səs düyməsi ilə dinlə və təkrar et.</p>
+  </div>
+  <div class="filters">
+    <div class="seg" id="fTense" role="group" aria-label="Zaman">
+      <button data-v="all" aria-pressed="true">Hamısı</button><button data-v="past">Past</button><button data-v="present">Present</button><button data-v="future">Future</button>
+    </div>
+    <div class="seg" id="fForm" role="group" aria-label="Forma">
+      <button data-v="all" aria-pressed="true">Hamısı</button><button data-v="aff">+ Təsdiq</button><button data-v="neg">− İnkar</button><button data-v="q">? Sual</button>
+    </div>
+    <label class="chk" for="fVeil"><input type="checkbox" id="fVeil"> Tərcüməni gizlət</label>
+    <button class="btn sm" id="bankNew">Yenilə</button>
+  </div>
+  <div class="bank-list" id="bankList"></div>
+  <div class="row"><button class="btn" id="bankMore">Daha 20 cümlə</button></div>
+</section>
+
+<!-- ============ TUTOR ============ -->
+<section class="view" id="v-tutor" data-view="tutor" hidden>
+  <div class="sec-head">
+    <p class="eyebrow">Söhbət və səsli zəng</p>
+    <h2>AI müəllim</h2>
+    <p class="lead">Yaz və ya danış. Müəllim cümlələrini yoxlayır, səhvi izah edir və sənə yeni tapşırıq verir. claude.ai-da açanda öz Claude hesabınla işləyir. Başqa yerdə (məsələn GitHub-da) pulsuz Google Gemini açarı ilə işləyir.</p>
+  </div>
+  <div class="tutor">
+    <div class="panel">
+      <div class="panel-head">
+        <div class="seg" id="tMode" role="group" aria-label="Rejim">
+          <button data-v="chat" aria-pressed="true">Yazışma</button><button data-v="call" aria-pressed="false">Səsli zəng</button>
+        </div>
+        <span class="status" id="aiStatus"><i></i><span>Qoşulur…</span></span>
+      </div>
+      <div id="chatPane">
+        <div class="chat" id="chat" aria-live="polite"></div>
+        <form class="composer" id="chatForm">
+          <textarea id="chatIn" rows="1" placeholder="Cümlə yaz və ya sual ver… (məs: She go to school yesterday)"></textarea>
+          <button class="btn primary" id="chatSend" type="submit">Göndər</button>
+        </form>
+      </div>
+      <div id="callPane" hidden>
+        <div class="call">
+          <label class="f" for="callTopic" style="width:min(320px,100%)">Mövzu
+            <select id="callTopic">
+              <option>Daily routine (gündəlik həyat)</option>
+              <option>Last weekend (keçən həftəsonu)</option>
+              <option>Plans for the future (gələcək planlar)</option>
+              <option>Food and cooking (yemək)</option>
+              <option>Travel (səyahət)</option>
+              <option>Work and school (iş və məktəb)</option>
+              <option>Hobbies and sport (hobbi)</option>
+            </select>
+          </label>
+          <div class="orb" id="orb"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></div>
+          <div class="call-state" id="callState">Zəngə hazırsan?</div>
+          <div class="partial" id="partial"></div>
+          <div class="row" style="justify-content:center">
+            <button class="btn primary" id="callStart">Zəngə başla</button>
+            <button class="mic" id="micBtn" hidden aria-label="Danış"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-2.1A7 7 0 0 0 19 12z"/></svg></button>
+            <button class="btn" id="callEnd" hidden>Zəngi bitir</button>
+          </div>
+          <p class="az-note" id="micNote" hidden></p>
+          <form class="composer" id="callForm" hidden style="width:100%;border:0;padding:0">
+            <input type="text" id="callIn" placeholder="Cavabını ingiliscə yaz…">
+            <button class="btn" type="submit">Göndər</button>
+          </form>
+          <div class="transcript" id="transcript"></div>
+        </div>
+      </div>
+    </div>
+    <div class="side">
+      <div class="panel">
+        <h3>Tez sual ver</h3>
+        <div class="quick" id="quick"></div>
+      </div>
+      <div class="panel">
+        <h3>3 cümləlik gündəlik</h3>
+        <p class="az-note">Hər zamanda bir cümlə yaz, müəllim yoxlasın.</p>
+        <div class="diary">
+          <label class="t-past" for="dPast">Dünən (Past Simple)<input type="text" id="dPast" placeholder="Yesterday I…"></label>
+          <label class="t-present" for="dPres">Adətən (Present Simple)<input type="text" id="dPres" placeholder="I usually…"></label>
+          <label class="t-future" for="dFut">Sabah (Future Simple)<input type="text" id="dFut" placeholder="Tomorrow I will…"></label>
+          <button class="btn primary" id="diaryBtn">Müəllimə yoxlat</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+/* ---------------- helpers ---------------- */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const rnd = a => a[Math.floor(Math.random() * a.length)];
+const ri = n => Math.floor(Math.random() * n);
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = ri(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const store = {
+  get(k, d) { try { const v = localStorage.getItem("uz_" + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem("uz_" + k, JSON.stringify(v)); } catch {} }
+};
+const fmt = n => n.toLocaleString("az-AZ").replace(/,/g, " ");
+const SPK = '<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+const sayBtn = text => `<button class="icon-btn" data-say="${esc(text)}" aria-label="Dinlə" title="Dinlə">${SPK}</button>`;
+let toastT;
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 2200); }
+
+/* ---------------- data ---------------- */
+const SUBJ = [
+  { en: "I", az: "Mən", p: 1, keep: 1 }, { en: "You", az: "Sən", p: 2 }, { en: "He", az: "O", p: 3 },
+  { en: "She", az: "O", p: 3 }, { en: "We", az: "Biz", p: 4 }, { en: "They", az: "Onlar", p: 6 },
+  { en: "My brother", az: "Qardaşım", p: 3 }, { en: "Our teacher", az: "Müəllimimiz", p: 3 },
+  { en: "Ali", az: "Əli", p: 3, keep: 1 }, { en: "The children", az: "Uşaqlar", p: 6 }
+];
+// [base, past ("" = regular, "=x" = regular spelled x), az stem, az stem before vowel, az helper noun, objects]
+const VRAW = [
+  ["play","","oyna","","","football|futbol;chess|şahmat;computer games|kompüter oyunları"],
+  ["read","read","oxu","","","a book|kitab;the newspaper|qəzet;a magazine|jurnal"],
+  ["write","wrote","yaz","","","a letter|məktub;a story|hekayə;a message|mesaj"],
+  ["drink","drank","iç","","","tea|çay;coffee|qəhvə;water|su"],
+  ["eat","ate","ye","","","breakfast|səhər yeməyi;an apple|alma;pizza|pizza"],
+  ["watch","","izlə","","","TV|televizor;a film|film;the news|xəbərləri"],
+  ["learn","","öyrən","","","English|ingilis dili;new words|yeni sözlər"],
+  ["cook","","bişir","","","dinner|şam yeməyi;soup|şorba"],
+  ["buy","bought","al","","","bread|çörək;a new phone|yeni telefon;vegetables|tərəvəz"],
+  ["clean","","təmizlə","","","the room|otağı;the kitchen|mətbəxi"],
+  ["visit","","et","ed","ziyarət","the museum|muzeyi;our grandmother|nənəmizi"],
+  ["help","","et","ed","kömək","my mother|anama;the teacher|müəllimə"],
+  ["go","went","get","ged","","to school|məktəbə;to work|işə;to the park|parka"],
+  ["come","came","gəl","","","home|evə;to the party|qonaqlığa"],
+  ["speak","spoke","danış","","","English|ingiliscə;Turkish|türkcə"],
+  ["drive","drove","sür","","","a car|maşın;a bus|avtobus"],
+  ["open","","aç","","","the window|pəncərəni;the door|qapını"],
+  ["close","","bağla","","","the door|qapını;the shop|mağazanı"],
+  ["wash","","yu","","","the dishes|qabları;the car|maşını"],
+  ["listen","","as","","qulaq","to music|musiqiyə;to the radio|radioya"],
+  ["find","found","tap","","","the keys|açarları;a job|iş"],
+  ["lose","lost","itir","","","the keys|açarları;the ticket|bileti"],
+  ["send","sent","göndər","","","a message|mesaj;a parcel|bağlama"],
+  ["make","made","hazırla","","","a cake|tort;coffee|qəhvə"],
+  ["do","did","et","ed","","sport|idman;the shopping|alış-veriş"],
+  ["see","saw","gör","","","a bird|quş;the sea|dənizi"],
+  ["meet","met","görüş","","","my friends|dostlarımla;the manager|menecerlə"],
+  ["call","","et","ed","zəng","my mother|anama;the doctor|həkimə"],
+  ["study","","oxu","","","maths|riyaziyyat;history|tarix"],
+  ["teach","taught","öyrət","öyrəd","","English|ingilis dili;maths|riyaziyyat"],
+  ["sing","sang","oxu","","","a song|mahnı;in the choir|xorda"],
+  ["draw","drew","çək","","","a picture|şəkil;a map|xəritə"],
+  ["take","took","götür","","","an umbrella|çətir;the bag|çantanı"],
+  ["bring","brought","gətir","","","water|su;the book|kitabı"],
+  ["sell","sold","sat","","","the car|maşını;fruit|meyvə"],
+  ["build","built","tik","","","a house|ev;a bridge|körpü"],
+  ["break","broke","sındır","","","the glass|stəkanı;the window|pəncərəni"],
+  ["wear","wore","geyin","","","a coat|palto;a uniform|forma"],
+  ["forget","forgot","unut","unud","","the password|şifrəni;her name|onun adını"],
+  ["understand","understood","düş","","başa","the lesson|dərsi;the question|sualı"],
+  ["win","won","qazan","","","the match|matçı;a prize|mükafat"],
+  ["pay","paid","ödə","","","the bill|hesabı;the rent|kirayəni"],
+  ["carry","","daşı","","","the boxes|qutuları;the bags|çantaları"],
+  ["plant","","ək","","","trees|ağac;flowers|gül"],
+  ["fix","","et","ed","təmir","the bike|velosipedi;the computer|kompüteri"],
+  ["paint","","rənglə","","","the wall|divarı;the fence|hasarı"],
+  ["order","","et","ed","sifariş","a pizza|pizza;a taxi|taksi"],
+  ["answer","","ver","","cavab","the question|suala;the phone|telefona"],
+  ["ask","","soruş","","","the way|yolu;the price|qiyməti"],
+  ["give","gave","ver","","","a gift|hədiyyə;advice|məsləhət"],
+  ["run","ran","qaç","","","in the park|parkda;five kilometres|beş kilometr"],
+  ["swim","swam","üz","","","in the sea|dənizdə;in the pool|hovuzda"],
+  ["sleep","slept","yat","","","early|tez;eight hours|səkkiz saat"],
+  ["work","","işlə","","","at home|evdə;in an office|ofisdə"],
+  ["live","","yaşa","","","in Baku|Bakıda;in a small flat|kiçik mənzildə"],
+  ["travel","=travelled","et","ed","səyahət","to London|Londona;by train|qatarla"],
+  ["wait","","gözlə","","","for the bus|avtobusu;for a friend|dostu"],
+  ["leave","left","çıx","","","home|evdən;the office|ofisdən"],
+  ["start","","başla","","","work|işə;the lesson|dərsə"],
+  ["finish","","bitir","","","the project|layihəni;the report|hesabatı"],
+  ["catch","caught","tut","","","the ball|topu;a fish|balıq"],
+  ["choose","chose","seç","","","a dress|paltar;a new book|yeni kitab"],
+  ["feed","fed","yemlə","","","the cat|pişiyi;the birds|quşları"],
+  ["hear","heard","eşit","eşid","","a noise|səs;the news|xəbəri"],
+  ["ride","rode","min","","","a bike|velosipedə;a horse|ata"],
+  ["tell","told","danış","","","a story|hekayə;a joke|lətifə"],
+  ["climb","","dırman","","","the mountain|dağa;the tree|ağaca"],
+  ["grow","grew","yetişdir","","","tomatoes|pomidor;flowers|gül"],
+  ["spend","spent","xərclə","","","money|pul;a lot of money|çox pul"],
+  ["get up","got up","dur","","","early|tez;at seven|saat yeddidə"]
+];
+function s3(b) { const [h, ...r] = b.split(" "); let x; if (h === "have") x = "has"; else if (/(s|sh|ch|x|z|o)$/.test(h)) x = h + "es"; else if (/[^aeiou]y$/.test(h)) x = h.slice(0, -1) + "ies"; else x = h + "s"; return [x, ...r].join(" "); }
+function ed(b) { if (/e$/.test(b)) return b + "d"; if (/[^aeiou]y$/.test(b)) return b.slice(0, -1) + "ied"; return b + "ed"; }
+const V = VRAW.map(([b, p, st, vs, pre, objs]) => {
+  const irr = !!p && p[0] !== "=";
+  const past = !p ? ed(b) : p.replace(/^=/, "");
+  return { b, p: past, irr, s: s3(b), st, vs: vs || st, pre, objs: objs.split(";").map(x => x.split("|")) };
+});
+const TIMES = {
+  present: [["every day","hər gün"],["every morning","hər səhər"],["on Sundays","bazar günləri"],["twice a week","həftədə iki dəfə"],["every evening","hər axşam"]],
+  past: [["yesterday","dünən"],["last week","keçən həftə"],["two days ago","iki gün əvvəl"],["last summer","keçən yay"],["last night","dünən axşam"]],
+  future: [["tomorrow","sabah"],["next week","gələn həftə"],["next year","gələn il"],["soon","tezliklə"],["tonight","bu axşam"]]
+};
+const TENSES = ["past", "present", "future"];
+const FORMS = ["aff", "neg", "q"];
+const TNAME = { past: "Past Simple", present: "Present Simple", future: "Future Simple" };
+const TAZ = { past: "Keçmiş", present: "İndiki", future: "Gələcək" };
+const FAZ = { aff: "+ Təsdiq", neg: "− İnkar", q: "? Sual" };
+
+const IRR = `be|was / were|olmaq;become|became|olmaq, çevrilmək;begin|began|başlamaq;bite|bit|dişləmək;blow|blew|əsmək, üfürmək;break|broke|sındırmaq;bring|brought|gətirmək;build|built|tikmək;buy|bought|almaq;catch|caught|tutmaq;choose|chose|seçmək;come|came|gəlmək;cost|cost|qiyməti olmaq;cut|cut|kəsmək;dig|dug|qazmaq;do|did|etmək;draw|drew|çəkmək;drink|drank|içmək;drive|drove|sürmək;eat|ate|yemək;fall|fell|yıxılmaq;feed|fed|yemləmək;feel|felt|hiss etmək;fight|fought|döyüşmək;find|found|tapmaq;fly|flew|uçmaq;forget|forgot|unutmaq;forgive|forgave|bağışlamaq;freeze|froze|donmaq;get|got|almaq, əldə etmək;give|gave|vermək;go|went|getmək;grow|grew|böyümək;hang|hung|asmaq;have|had|malik olmaq;hear|heard|eşitmək;hide|hid|gizlətmək;hit|hit|vurmaq;hold|held|tutmaq;hurt|hurt|incitmək;keep|kept|saxlamaq;know|knew|bilmək;lead|led|aparmaq;leave|left|tərk etmək;lend|lent|borc vermək;let|let|icazə vermək;lose|lost|itirmək;make|made|düzəltmək;mean|meant|mənası olmaq;meet|met|görüşmək;pay|paid|ödəmək;put|put|qoymaq;read|read|oxumaq;ride|rode|minmək;ring|rang|zəng çalmaq;rise|rose|qalxmaq;run|ran|qaçmaq;say|said|demək;see|saw|görmək;sell|sold|satmaq;send|sent|göndərmək;shake|shook|silkələmək;shine|shone|parlamaq;shut|shut|bağlamaq;sing|sang|mahnı oxumaq;sit|sat|oturmaq;sleep|slept|yatmaq;speak|spoke|danışmaq;spend|spent|xərcləmək;stand|stood|durmaq;steal|stole|oğurlamaq;swim|swam|üzmək;take|took|götürmək;teach|taught|öyrətmək;tell|told|demək, danışmaq;think|thought|düşünmək;throw|threw|atmaq;understand|understood|başa düşmək;wake|woke|oyanmaq;wear|wore|geyinmək;win|won|qazanmaq;write|wrote|yazmaq`
+  .split(";").map(x => { const [b, p, az] = x.split("|"); return { b, p, az }; });
+
+/* ---------------- Azerbaijani conjugation ---------------- */
+const VOW = "aıoueəiöü";
+const H4 = { a: "ı", ı: "ı", o: "u", u: "u", e: "i", ə: "i", i: "i", ö: "ü", ü: "ü" };
+const isBack = c => "aıou".includes(c);
+const H2 = c => isBack(c) ? "a" : "ə";
+function lastV(s) { for (let i = s.length - 1; i >= 0; i--) if (VOW.includes(s[i])) return s[i]; return "a"; }
+function azVerb(v, tense, neg, p) {
+  const st = v.st, lv = lastV(st);
+  const vbase = VOW.includes(st[st.length - 1]) ? st + "y" : v.vs;
+  if (tense === "present") {
+    const mv = H4[lv];
+    const core = neg ? st + "m" + mv + "r" : vbase + mv + "r";
+    const a = H2(mv);
+    return core + { 1: a + "m", 2: "s" + a + "n", 3: "", 4: mv + (isBack(mv) ? "q" : "k"), 6: "l" + a + "r" }[p];
+  }
+  if (tense === "past") {
+    let core, mv;
+    if (!neg) { mv = H4[lv]; core = st + "d" + mv; } else { const a = H2(lv); mv = H4[a]; core = st + "m" + a + "d" + mv; }
+    return core + { 1: "m", 2: "n", 3: "", 4: isBack(mv) ? "q" : "k", 6: "l" + H2(mv) + "r" }[p];
+  }
+  const a = H2(lv);
+  const pre = neg ? st + "m" + a + "y" : vbase;
+  const end = isBack(a) ? { 1: "acağam", 2: "acaqsan", 3: "acaq", 4: "acağıq", 6: "acaqlar" } : { 1: "əcəyəm", 2: "əcəksən", 3: "əcək", 4: "əcəyik", 6: "əcəklər" };
+  return pre + end[p];
+}
+const azInf = v => (v.pre ? v.pre + " " : "") + v.st + (isBack(lastV(v.st)) ? "maq" : "mək");
+
+/* ---------------- sentence engine ---------------- */
+// o = {s, v, obj, tense, form, time}  time = -1 → no time word
+function build(o) {
+  const S = SUBJ[o.s], v = V[o.v], ob = v.objs[o.obj];
+  const tm = o.time >= 0 ? TIMES[o.tense][o.time] : null;
+  const third = S.p === 3;
+  const sq = S.keep ? S.en : S.en.toLowerCase();
+  const T = [];
+  const add = (t, r) => T.push({ t, r });
+  const aux = { present: { neg: third ? "doesn't" : "don't", q: third ? "Does" : "Do" }, past: { neg: "didn't", q: "Did" }, future: { aff: "will", neg: "won't", q: "Will" } }[o.tense];
+  if (o.form === "q") { add(aux.q, "aux"); add(sq, "s"); add(v.b, "v"); }
+  else {
+    add(S.en, "s");
+    if (o.form === "neg") { add(aux.neg, "aux"); add(v.b, "v"); }
+    else if (o.tense === "future") { add("will", "aux"); add(v.b, "v"); }
+    else add(o.tense === "present" ? (third ? v.s : v.b) : v.p, "v");
+  }
+  add(ob[0], "o");
+  if (tm) add(tm[0], "t");
+  const q = o.form === "q";
+  const azParts = [S.az, tm ? tm[1] : "", ob[1], v.pre, azVerb(v, o.tense, o.form === "neg", S.p)].filter(Boolean);
+  return { toks: T, en: str(T, q), az: azParts.join(" ") + (q ? "?" : "."), o };
+}
+function str(T, q) { return T.map(x => x.t).join(" ") + (q ? "?" : "."); }
+function tokHTML(T, q) {
+  return T.map(x => x.r === "aux" || x.r === "v" || x.r === "t" ? `<span class="r-${x.r}">${esc(x.t)}</span>` : esc(x.t)).join(" ") + (q ? "?" : ".");
+}
+function randO(f = {}) {
+  const v = f.v ?? ri(V.length);
+  const tense = f.tense ?? rnd(TENSES);
+  return { s: f.s ?? ri(SUBJ.length), v, obj: f.obj ?? ri(V[v].objs.length), tense, form: f.form ?? rnd(FORMS), time: f.time ?? ri(TIMES[tense].length) };
+}
+const randS = f => build(randO(f));
+// a sentence is ambiguous between present and past when V2 = V1 (read/read) and nothing else marks it
+function ambiguous(o) { const v = V[o.v]; return o.form === "aff" && o.tense !== "future" && SUBJ[o.s].p !== 3 && v.p === v.b; }
+const TOTAL = (() => { let vp = 0; V.forEach(v => vp += v.objs.length); let t = 0; TENSES.forEach(k => t += TIMES[k].length + 1); return SUBJ.length * vp * t * 3; })();
+
+const TIP = {
+  present: { aff: "Present Simple: I/You/We/They + V1. He/She/It + V1-s/es (works, watches, studies).", neg: "Present Simple inkar: don't / doesn't + V1. doesn't-dan sonra fel -s almır.", q: "Present Simple sual: Do/Does + mübtəda + V1? He/She/It ilə Does." },
+  past: { aff: "Past Simple: V2 hər şəxs üçün eynidir. Düzgün fellər + ed, qeyri-düzgünlər əzbərlənir (go → went).", neg: "Past Simple inkar: didn't + V1 (didn't go, didn't went yox).", q: "Past Simple sual: Did + mübtəda + V1? (Did you see…?)" },
+  future: { aff: "Future Simple: will + V1, bütün şəxslər üçün eyni (she will go).", neg: "Future Simple inkar: won't (= will not) + V1.", q: "Future Simple sual: Will + mübtəda + V1?" }
+};
+
+function corrupt(o) {
+  const b = build(o), v = V[o.v], third = SUBJ[o.s].p === 3, base = v.b, s = v.s, p = v.p;
+  const vi = b.toks.findIndex(t => t.r === "v"), ai = b.toks.findIndex(t => t.r === "aux"), ti = b.toks.findIndex(t => t.r === "t");
+  const set = (i, t) => { const k = b.toks.map(x => ({ ...x })); k[i].t = t; return k; };
+  const M = [];
+  if (o.tense === "present") {
+    if (o.form === "aff") { if (third) M.push([set(vi, base), `He/She/It ilə felə -s artırılır: ${s}.`]); else M.push([set(vi, s), `-s yalnız he/she/it üçündür. Burada sadəcə: ${base}.`]); }
+    else {
+      const wrongAux = o.form === "neg" ? (third ? "don't" : "doesn't") : (third ? "Do" : "Does");
+      M.push([set(ai, wrongAux), third ? `He/She/It ilə ${o.form === "neg" ? "doesn't" : "Does"} işlənir.` : `I/You/We/They ilə ${o.form === "neg" ? "don't" : "Do"} işlənir.`]);
+      M.push([set(vi, s), `${o.form === "neg" ? "don't/doesn't" : "Do/Does"}-dan sonra fel -s almır: ${base}.`]);
+    }
+  } else if (o.tense === "past") {
+    if (o.form === "aff") {
+      if (p !== base) M.push([set(vi, base), `Keçmiş zamanda V2 lazımdır: ${base} → ${p}.`]);
+      if (v.irr && ed(base) !== p) M.push([set(vi, ed(base)), `${base} qeyri-düzgün feldir: ${base} → ${p} (${ed(base)} yox).`]);
+      if (s !== p) M.push([set(vi, s), `Keçmiş zamanda -s olmur: ${p}.`]);
+    } else {
+      if (p !== base) M.push([set(vi, p), `${o.form === "neg" ? "didn't" : "Did"}-dən sonra felin əsas forması (V1) gəlir: ${base}.`]);
+      M.push([set(vi, s), `${o.form === "neg" ? "didn't" : "Did"}-dən sonra V1 gəlir, -s yox: ${base}.`]);
+    }
+  } else {
+    M.push([set(vi, s), `will-dən sonra fel dəyişmir: will ${base} (${s} yox).`]);
+    if (p !== base) M.push([set(vi, p), `will + V1: ${base} (${p} yox).`]);
+    if (o.form === "aff") { const k = b.toks.map(x => ({ ...x })); k.splice(vi, 0, { t: "to", r: "v" }); M.push([k, "will-dən sonra 'to' işlənmir: will " + base + "."]); }
+  }
+  if (ti >= 0) {
+    const other = o.tense === "past" ? "future" : "past";
+    const tm = rnd(TIMES[other]);
+    M.push([set(ti, tm[0]), `"${tm[0]}" ${TNAME[other]} siqnalıdır, fel isə ${TNAME[o.tense]} formasındadır.`]);
+  }
+  if (!M.length) return null;
+  const [toks, why] = rnd(M);
+  const en = str(toks, o.form === "q");
+  return en === b.en ? null : { en, why };
+}
+
+/* ---------------- speech ---------------- */
+const CL = window.claude;
+const use = n => (CL && typeof CL.use === "function") ? CL.use(n).catch(() => null) : Promise.resolve(null);
+let TTS = null;
+use("tts").then(t => { TTS = t; if (t) t.onState(({ state }) => onTtsState(state)); });
+let onTtsState = () => {};
+async function speak(text, opts = {}) {
+  if (TTS) {
+    try { await TTS.speak(text, { language: "en", ...opts }); return true; }
+    catch (e) { if (e && (e.code === "not_granted")) TTS = null; else if (e && e.code === "viewer_stopped") return false; else if (TTS) return false; }
+  }
+  try {
+    if (!("speechSynthesis" in window)) return false;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text); u.lang = "en-US"; u.rate = .92;
+    return await new Promise(res => { u.onend = () => res(true); u.onerror = () => res(false); speechSynthesis.speak(u); });
+  } catch { return false; }
+}
+function stopSpeak() { try { TTS && TTS.stop(); } catch {} try { speechSynthesis.cancel(); } catch {} }
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-say]"); if (b) { speak(b.dataset.say); return; }
+  const g = e.target.closest("[data-go]"); if (g) { e.preventDefault(); go(g.dataset.go); return; }
+  const gm = e.target.closest("[data-game]"); if (gm && !gm.closest("#gameGrid")) { go("games"); startGame(gm.dataset.game); return; }
+  const qz = e.target.closest("[data-quiz]"); if (qz) { go("quiz"); startQuiz(qz.dataset.quiz); return; }
+  const veil = e.target.closest(".az.veil"); if (veil) veil.classList.remove("veil");
+});
+
+/* ---------------- progress ---------------- */
+let XP = store.get("xp", 0), STREAK = store.get("streak", 0), LASTDAY = store.get("lastday", "");
+const today = () => new Date().toISOString().slice(0, 10);
+function renderStats() { $("#xp").textContent = fmt(XP); $("#streak").textContent = STREAK; }
+function addXP(n) {
+  XP += n; const d = today();
+  if (LASTDAY !== d) { const y = new Date(Date.now() - 864e5).toISOString().slice(0, 10); STREAK = LASTDAY === y ? STREAK + 1 : 1; LASTDAY = d; store.set("streak", STREAK); store.set("lastday", d); }
+  store.set("xp", XP); renderStats();
+}
+renderStats();
+
+/* ---------------- routing ---------------- */
+const VIEWS = ["learn", "machine", "games", "quiz", "bank", "tutor"];
+function go(v, push = true) {
+  if (!VIEWS.includes(v)) v = "learn";
+  $$(".view[data-view]").forEach(s => s.hidden = s.dataset.view !== v);
+  $$("nav.tabs button").forEach(b => b.setAttribute("aria-current", b.dataset.go === v ? "true" : "false"));
+  if (push && location.hash !== "#" + v) { try { history.replaceState(null, "", "#" + v); } catch { location.hash = v; } }
+  if (v === "games" && !G) showMenu();
+  if (v === "quiz" && !Q) showQuizMenu();
+  window.scrollTo({ top: 0 });
+}
+window.addEventListener("hashchange", () => go(location.hash.slice(1), false));
+
+/* ---------------- learn view ---------------- */
+const LESSON = {
+  present: {
+    az: "İndiki sadə zaman", when: "Vərdişlər, hər gün təkrarlanan işlər, faktlar və cədvəllər.",
+    f: [["+", 'I / You / We / They + <span class="k">V1</span><br>He / She / It + <span class="k">V1-s</span>'], ["−", 'S + <span class="k">don\'t / doesn\'t</span> + V1'], ["?", '<span class="k">Do / Does</span> + S + V1 ?']],
+    sig: ["every day", "usually", "always", "often", "sometimes", "never", "on Sundays", "twice a week"],
+    rules: ["work → works, play → plays", "watch → watches (s, sh, ch, x, o → <b>-es</b>)", "study → studies (samit + y → <b>-ies</b>)", "have → has, go → goes, do → does"],
+    mis: [["He go to school.", "He goes to school."], ["She doesn't likes tea.", "She doesn't like tea."]],
+    short: "Do you…? — Yes, I do. / No, I don't.<br>Does he…? — Yes, he does. / No, he doesn't."
+  },
+  past: {
+    az: "Keçmiş sadə zaman", when: "Keçmişdə olub bitmiş iş. Çox vaxt nə vaxt olduğu deyilir.",
+    f: [["+", 'S + <span class="k">V2</span> (hamı üçün eyni)'], ["−", 'S + <span class="k">didn\'t</span> + V1'], ["?", '<span class="k">Did</span> + S + V1 ?']],
+    sig: ["yesterday", "last week", "last year", "two days ago", "in 2020", "when I was a child"],
+    rules: ["Düzgün fellər: work → work<b>ed</b>, live → live<b>d</b>", "study → stud<b>ied</b>, stop → sto<b>pped</b>", "Qeyri-düzgün fellər əzbərlənir: go → went, eat → ate, see → saw", "didn't / Did gələndə fel yenidən V1 olur"],
+    mis: [["I didn't went home.", "I didn't go home."], ["Did you saw the film?", "Did you see the film?"]],
+    short: "Did you…? — Yes, I did. / No, I didn't."
+  },
+  future: {
+    az: "Gələcək sadə zaman", when: "Gələcək planlar, elə indi verilən qərarlar, proqnoz və vədlər.",
+    f: [["+", 'S + <span class="k">will</span> + V1'], ["−", 'S + <span class="k">won\'t</span> (will not) + V1'], ["?", '<span class="k">Will</span> + S + V1 ?']],
+    sig: ["tomorrow", "next week", "next year", "soon", "tonight", "in 2030", "later"],
+    rules: ["will bütün şəxslər üçün eynidir", "will-dən sonra fel heç dəyişmir: he will <b>go</b>", "Qısaltma: I'll, you'll, she'll", "will not = <b>won't</b>"],
+    mis: [["She will goes to Baku.", "She will go to Baku."], ["I will to call you.", "I will call you."]],
+    short: "Will you…? — Yes, I will. / No, I won't."
+  }
+};
+function sentRow(b, { veil = false, chip = true, flat = false } = {}) {
+  const q = b.o.form === "q";
+  return `<div class="sent t-${b.o.tense}${flat ? " flat" : ""}">
+    <div class="body"><div class="en">${tokHTML(b.toks, q)}</div><div class="az${veil ? " veil" : ""}" title="${veil ? "Göstərmək üçün toxun" : ""}">${esc(b.az)}</div>
+    ${chip ? `<div><span class="chip">${TNAME[b.o.tense]} · ${FAZ[b.o.form]}</span></div>` : ""}</div>
+    ${sayBtn(b.en)}</div>`;
+}
+function renderLessons() {
+  $("#tenseCards").innerHTML = TENSES.map(t => {
+    const L = LESSON[t];
+    return `<article class="tense t-${t}">
+      <header><span class="chip">${TAZ[t]}</span><h3>${TNAME[t]}</h3><p>${L.az}. ${L.when}</p></header>
+      <div class="block"><h4>Düstur</h4><div class="formula">${L.f.map(([s, h]) => `<div><b>${s}</b><code>${h}</code></div>`).join("")}</div></div>
+      <div class="block"><h4>Siqnal sözlər</h4><div class="signals">${L.sig.map(s => `<span>${s}</span>`).join("")}</div></div>
+      <div class="block"><h4>Yazılış qaydaları</h4><ul class="rule-list">${L.rules.map(r => `<li>${r}</li>`).join("")}</ul></div>
+      <div class="block"><h4>Tipik səhvlər</h4><div class="mistake">${L.mis.map(([n, y]) => `<span class="no">${n}</span><span class="yes">${y}</span>`).join("")}</div></div>
+      <div class="block"><h4>Qısa cavablar</h4><p style="font-size:14px">${L.short}</p></div>
+      <div class="block"><h4 style="display:flex;justify-content:space-between;align-items:center">Canlı nümunələr <button class="btn sm" data-refresh="${t}">Yenilə</button></h4><div class="live" id="live-${t}"></div></div>
+    </article>`;
+  }).join("");
+  TENSES.forEach(fillLive);
+  $("#tenseCards").addEventListener("click", e => { const b = e.target.closest("[data-refresh]"); if (b) fillLive(b.dataset.refresh); });
+
+  const W = V.find(v => v.b === "work"), G2 = V.find(v => v.b === "go");
+  const cell = (t, f, s, verb) => { const vi = V.indexOf(verb); const b = build({ s, v: vi, obj: 0, tense: t, form: f, time: -1 }); return `<td>${tokHTML(b.toks, f === "q")}</td>`; };
+  $("#compare").innerHTML = `<thead><tr><th></th>${TENSES.map(t => `<th class="t-${t}">${TNAME[t]}</th>`).join("")}</tr></thead><tbody>
+    ${FORMS.map(f => [0, 2].map(s => `<tr><th>${FAZ[f]}</th>${TENSES.map(t => `<td class="t-${t}">${tokHTML(build({ s, v: V.indexOf(s ? G2 : W), obj: 0, tense: t, form: f, time: -1 }).toks, f === "q")}</td>`).join("")}</tr>`).join("")).join("")}</tbody>`;
+
+  $("#irrCount").textContent = IRR.length;
+  $("#irrBody").innerHTML = IRR.map(x => `<tr><td>${x.b}</td><td>${x.p}</td><td>${x.az}</td><td>${sayBtn(x.b + ", " + x.p.replace(" / ", ", "))}</td></tr>`).join("");
+  $("#countHero").textContent = fmt(TOTAL);
+}
+function fillLive(t) { $("#live-" + t).innerHTML = FORMS.map(f => sentRow(randS({ tense: t, form: f }), { chip: false, flat: true })).join(""); }
+
+/* ---------------- machine ---------------- */
+function initMachine() {
+  $("#mSubj").innerHTML = SUBJ.map((s, i) => `<option value="${i}">${s.en} — ${s.az}</option>`).join("");
+  const order = V.map((v, i) => i).sort((a, b) => V[a].b.localeCompare(V[b].b));
+  $("#mVerb").innerHTML = order.map(i => `<option value="${i}">${V[i].b} — ${azInf(V[i])}</option>`).join("");
+  const fillObj = () => { const v = V[+$("#mVerb").value]; $("#mObj").innerHTML = v.objs.map((o, i) => `<option value="${i}">${esc(o[0])} — ${esc(o[1])}</option>`).join(""); };
+  $("#mVerb").addEventListener("change", () => { fillObj(); renderGrid(); });
+  ["#mSubj", "#mObj", "#mTime"].forEach(s => $(s).addEventListener("change", renderGrid));
+  $("#mRand").addEventListener("click", () => {
+    const o = randO(); $("#mSubj").value = o.s; $("#mVerb").value = o.v; fillObj(); $("#mObj").value = o.obj; renderGrid();
+  });
+  $("#mVerb").value = V.findIndex(v => v.b === "play"); $("#mSubj").value = 3; fillObj(); renderGrid();
+}
+function renderGrid() {
+  const s = +$("#mSubj").value, v = +$("#mVerb").value, obj = +$("#mObj").value, showT = $("#mTime").value === "1";
+  let h = `<div class="hd"></div>${FORMS.map(f => `<div class="hd">${FAZ[f]}</div>`).join("")}`;
+  TENSES.forEach(t => {
+    h += `<div class="rowhd t-${t}">${TNAME[t]}</div>`;
+    FORMS.forEach(f => {
+      const b = build({ s, v, obj, tense: t, form: f, time: showT ? 0 : -1 });
+      h += `<div class="cell t-${t}"><div class="body"><div class="en">${tokHTML(b.toks, f === "q")}</div><div class="az">${esc(b.az)}</div></div>${sayBtn(b.en)}</div>`;
+    });
+  });
+  $("#grid9").innerHTML = h;
+}
+
+/* ---------------- bank ---------------- */
+const bankF = { tense: "all", form: "all" };
+function bankAdd(n, reset) {
+  const L = $("#bankList"); if (reset) L.innerHTML = "";
+  const veil = $("#fVeil").checked; let h = "";
+  for (let i = 0; i < n; i++) {
+    const f = {}; if (bankF.tense !== "all") f.tense = bankF.tense; if (bankF.form !== "all") f.form = bankF.form;
+    h += sentRow(randS(f), { veil });
+  }
+  L.insertAdjacentHTML("beforeend", h);
+}
+function initBank() {
+  $("#countBank").textContent = fmt(TOTAL);
+  [["#fTense", "tense"], ["#fForm", "form"]].forEach(([sel, k]) => $(sel).addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    $$("button", $(sel)).forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+    bankF[k] = b.dataset.v; bankAdd(20, true);
+  }));
+  $("#fVeil").addEventListener("change", () => $$("#bankList .az").forEach(a => a.classList.toggle("veil", $("#fVeil").checked)));
+  $("#bankNew").addEventListener("click", () => bankAdd(20, true));
+  $("#bankMore").addEventListener("click", () => bankAdd(20));
+  bankAdd(20, true);
+}
+
+/* ---------------- games ---------------- */
+const GAMES = [
+  { id: "radar", name: "Zaman radarı", desc: "Cümləni oxu və zamanını tap. Bəzən zaman sözü olmayacaq, onda felə bax.", timed: 60, tag: "60 san" },
+  { id: "blank", name: "Boşluğu doldur", desc: "Tərcümə və zaman sözünə bax, düzgün fel formasını seç.", tag: "10 sual" },
+  { id: "build", name: "Cümlə qur", desc: "Azərbaycanca cümləni ingiliscə qur: sözlərə düzgün ardıcıllıqla toxun.", tag: "10 sual" },
+  { id: "hunt", name: "Səhvi tap", desc: "Cümlə düzdür, yoxsa səhv? Tez qərar ver. Ən çox edilən səhvlər burada.", timed: 60, tag: "60 san" },
+  { id: "transform", name: "Çevirici", desc: "Cümləni inkara, suala və ya başqa zamana çevir.", tag: "10 sual" },
+  { id: "translate", name: "Tərcüməçi", desc: "Azərbaycanca cümlənin düzgün ingiliscə variantını seç.", tag: "10 sual" },
+  { id: "irregular", name: "Fel ustası", desc: `${IRR.length} qeyri-düzgün felin keçmiş formasını (V2) tap.`, tag: "10 sual" }
+];
+let G = null, gTimer = null;
+function showMenu() {
+  G = null; clearInterval(gTimer);
+  $("#gameMenu").hidden = false; $("#gameStage").hidden = true;
+  const best = store.get("best", {});
+  $("#gameGrid").innerHTML = GAMES.map(g => `<button class="game-card" data-game="${g.id}"><h3>${g.name}</h3><p>${g.desc}</p><div class="meta"><span class="gtag">${g.tag}</span><span>Rekord: ${best[g.id] ?? 0}</span></div></button>`).join("");
+}
+$("#gameGrid").addEventListener("click", e => { const b = e.target.closest("[data-game]"); if (b) startGame(b.dataset.game); });
+function startGame(id) {
+  const def = GAMES.find(g => g.id === id); if (!def) return;
+  clearInterval(gTimer);
+  G = { def, score: 0, streak: 0, n: 0, total: def.timed ? Infinity : 10, left: def.timed || 0, xp: 0, locked: false, over: false };
+  $("#gameMenu").hidden = true; const st = $("#gameStage"); st.hidden = false;
+  st.innerHTML = `<div class="stage">
+    <div class="hud"><h3>${def.name}</h3><span class="pill"><em>Xal</em> <span id="gScore">0</span></span><span class="pill" id="gProg"></span><button class="btn sm" id="gQuit">Çıx</button></div>
+    ${def.timed ? `<div class="timer"><i id="gBar" style="width:100%"></i></div>` : ""}
+    <div id="gBody"></div><div id="gFb"></div></div>`;
+  $("#gQuit").onclick = showMenu;
+  if (def.timed) gTimer = setInterval(() => { G.left--; $("#gBar").style.width = (G.left / def.timed * 100) + "%"; hud(); if (G.left <= 0) endGame(); }, 1000);
+  nextRound();
+}
+function hud() { if (!G) return; $("#gScore").textContent = G.score; $("#gProg").innerHTML = G.def.timed ? `<em>Vaxt</em> ${Math.max(0, G.left)} san` : `<em>Sual</em> ${G.n} / ${G.total}`; }
+function nextRound() {
+  if (!G || G.over) return;
+  if (!G.def.timed && G.n >= G.total) return endGame();
+  G.n++; G.locked = false; hud(); $("#gFb").innerHTML = "";
+  ROUND[G.def.id]($("#gBody"));
+}
+function answer(ok, info) {
+  if (!G || G.locked || G.over) return; G.locked = true;
+  if (ok) { G.score++; G.streak++; const x = 10 + Math.min(G.streak - 1, 5) * 2; G.xp += x; addXP(x); } else G.streak = 0;
+  hud();
+  const fb = $("#gFb");
+  fb.innerHTML = `<div class="fb ${ok ? "good" : "bad"}"><strong>${ok ? (G.streak > 2 ? `Düzdür! ${G.streak} ardıcıl` : "Düzdür!") : "Səhvdir"}</strong>
+    ${info.en ? `<div class="row" style="gap:6px"><span class="en">${esc(info.en)}</span>${sayBtn(info.en)}</div>` : ""}
+    ${info.az ? `<div class="az">${esc(info.az)}</div>` : ""}${info.tip ? `<div class="tip">${esc(info.tip)}</div>` : ""}
+    ${G.def.timed ? "" : `<div class="row"><button class="btn primary" id="gNext">Növbəti →</button><span class="az-note">və ya Enter</span></div>`}</div>`;
+  if (G.def.timed) setTimeout(nextRound, ok ? 650 : 2000);
+  else { $("#gNext").focus({ preventScroll: true }); $("#gNext").onclick = nextRound; }
+}
+function endGame() {
+  if (!G || G.over) return; G.over = true; clearInterval(gTimer);
+  const best = store.get("best", {}); const rec = G.score > (best[G.def.id] ?? 0);
+  if (rec) { best[G.def.id] = G.score; store.set("best", best); }
+  const msg = G.def.timed ? "60 saniyədə düzgün cavab" : `${G.total} sualdan düzgün cavab`;
+  $("#gBody").innerHTML = `<div class="end"><p class="eyebrow">${rec ? "Yeni rekord" : "Oyun bitdi"}</p><div class="big-num">${G.score}</div><p>${msg} · +${G.xp} XP</p>
+    <div class="row" style="justify-content:center"><button class="btn primary" id="gAgain">Yenidən oyna</button><button class="btn" id="gBack">Bütün oyunlar</button></div></div>`;
+  $("#gFb").innerHTML = "";
+  $("#gAgain").onclick = () => startGame(G.def.id); $("#gBack").onclick = showMenu;
+}
+document.addEventListener("keydown", e => {
+  if (!G || $("#v-games").hidden || /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName)) return;
+  if (e.key === "Enter" && $("#gNext")) { e.preventDefault(); nextRound(); return; }
+  const n = parseInt(e.key, 10); if (n >= 1 && n <= 4) { const o = $$("#gBody .opt")[n - 1]; if (o && !o.disabled) o.click(); }
+});
+function choices(el, promptHTML, opts, correct, info, cls = "") {
+  el.innerHTML = `<div class="prompt">${promptHTML}</div><div class="opts ${cls}">${opts.map((o, i) => `<button class="opt ${o.cls || ""}" data-i="${i}">${o.html ?? `<kbd>${i + 1}</kbd><span>${esc(o.t)}</span>`}</button>`).join("")}</div>`;
+  $$(".opt", el).forEach(b => b.onclick = () => {
+    if (G.locked) return;
+    const i = +b.dataset.i, ok = i === correct;
+    $$(".opt", el).forEach(x => x.disabled = true);
+    b.classList.add(ok ? "ok" : "no"); if (!ok) $$(".opt", el)[correct].classList.add("ok");
+    answer(ok, typeof info === "function" ? info(ok) : info);
+  });
+}
+function uniqOpts(correct, pool, n = 4) {
+  const out = [correct]; for (const p of shuffle(pool)) { if (out.length >= n) break; if (p && !out.includes(p)) out.push(p); }
+  const arr = shuffle(out); return { arr, ci: arr.indexOf(correct) };
+}
+function signalWhy(o) {
+  const b = build(o); const aux = b.toks.find(t => t.r === "aux"); const tm = b.toks.find(t => t.r === "t");
+  const parts = [];
+  if (tm) parts.push(`"${tm.t}" → ${TNAME[o.tense]}`);
+  if (aux) parts.push(`"${aux.t}" → ${TNAME[o.tense]}`);
+  else parts.push(`fel "${b.toks.find(t => t.r === "v").t}" → ${TNAME[o.tense]}`);
+  return "İpucu: " + parts.join(", ") + ".";
+}
+const ROUND = {
+  radar(el) {
+    let o; do { o = randO(); if (Math.random() < .5) o.time = -1; } while (o.time === -1 && ambiguous(o));
+    const b = build(o);
+    const opts = TENSES.map(t => ({ cls: `tense-opt t-${t}`, html: `<span>${TNAME[t]}</span><small>${TAZ[t]}</small>` }));
+    choices(el, `<p class="task">Bu hansı zamandır?</p><p class="q">${esc(b.en)}</p>`, opts, TENSES.indexOf(o.tense), { en: b.en, az: b.az, tip: signalWhy(o) }, "three");
+  },
+  blank(el) {
+    const o = randO({ form: Math.random() < .6 ? "aff" : "neg" }); const b = build(o); const v = V[o.v];
+    const vp = b.toks.filter(t => t.r === "aux" || t.r === "v").map(t => t.t).join(" ");
+    const pool = o.form === "aff" ? [v.s, v.b, v.p, "will " + v.b, "will " + v.s, v.irr ? ed(v.b) : null] : ["don't " + v.b, "doesn't " + v.b, "didn't " + v.b, "won't " + v.b, "doesn't " + v.s, "didn't " + v.p, "won't " + v.s];
+    const { arr, ci } = uniqOpts(vp, pool);
+    const sent = b.toks.map(t => t.r === "aux" ? null : t.r === "v" ? '<span class="blank"></span>' : esc(t.t)).filter(x => x !== null).join(" ") + ".";
+    choices(el, `<p class="task">Boşluğa nə yazılır?</p><p class="q">${sent}</p><p class="hint">${esc(b.az)}</p>`, arr.map(t => ({ t })), ci, { en: b.en, az: b.az, tip: TIP[o.tense][o.form] });
+  },
+  build(el) {
+    const o = randO(); const b = build(o);
+    const words = b.en.replace(/[.?]$/, "").split(" ");
+    const tiles = shuffle(words.map((w, i) => ({ w, i })));
+    const picked = [];
+    el.innerHTML = `<div class="prompt"><p class="task">İngiliscə qur</p><p class="q">${esc(b.az)}</p><p class="hint">${TNAME[o.tense]} · ${FAZ[o.form]}</p></div>
+      <div class="answer-line" id="aLine"></div><div class="tiles" id="tPool">${tiles.map((t, k) => `<button class="tile" data-k="${k}">${esc(t.w)}</button>`).join("")}</div>
+      <div class="row"><button class="btn sm" id="tUndo">Geri al</button><button class="btn sm" id="tClear">Təmizlə</button></div>`;
+    const line = $("#aLine", el), pool = $("#tPool", el);
+    const draw = () => { line.innerHTML = picked.map((k, j) => `<button class="tile" data-j="${j}">${esc(tiles[k].w)}</button>`).join(""); $$(".tile", pool).forEach(t => t.classList.toggle("used", picked.includes(+t.dataset.k))); };
+    pool.onclick = e => { const t = e.target.closest(".tile"); if (!t || G.locked || t.classList.contains("used")) return; picked.push(+t.dataset.k); draw(); check(); };
+    line.onclick = e => { const t = e.target.closest(".tile"); if (!t || G.locked) return; picked.splice(+t.dataset.j, 1); draw(); };
+    $("#tUndo", el).onclick = () => { if (!G.locked) { picked.pop(); draw(); } };
+    $("#tClear", el).onclick = () => { if (!G.locked) { picked.length = 0; draw(); } };
+    function check() {
+      if (picked.length !== words.length) return;
+      const ok = picked.map(k => tiles[k].w).join(" ") === words.join(" ");
+      answer(ok, { en: b.en, az: b.az, tip: ok ? "" : TIP[o.tense][o.form] });
+    }
+  },
+  hunt(el) {
+    const o = randO(); const b = build(o); let wrong = null;
+    if (Math.random() < .55) wrong = corrupt(o);
+    const shown = wrong ? wrong.en : b.en;
+    const opts = [{ html: '<kbd>1</kbd><span>Düzdür</span>' }, { html: '<kbd>2</kbd><span>Səhvdir</span>' }];
+    choices(el, `<p class="task">Bu cümlə düzdür?</p><p class="q">${esc(shown)}</p>`, opts, wrong ? 1 : 0,
+      { en: b.en, az: b.az, tip: wrong ? "Səhv: " + wrong.why : TIP[o.tense][o.form] });
+  },
+  transform(el) {
+    const o = randO({ form: "aff" }); const b = build(o);
+    const tasks = [];
+    tasks.push({ label: "İnkar formasına sal (−)", t: { ...o, form: "neg" } });
+    tasks.push({ label: "Sual formasına sal (?)", t: { ...o, form: "q" } });
+    TENSES.filter(t => t !== o.tense).forEach(t => tasks.push({ label: `${TNAME[t]} zamanına keçir`, t: { ...o, tense: t, time: ri(TIMES[t].length) } }));
+    const task = rnd(tasks); const target = build(task.t);
+    const pool = [];
+    for (let i = 0; i < 6; i++) { const c = corrupt(task.t); if (c) pool.push(c.en); }
+    pool.push(build({ ...task.t, form: task.t.form === "q" ? "neg" : task.t.form === "neg" ? "q" : "neg" }).en);
+    const { arr, ci } = uniqOpts(target.en, pool);
+    choices(el, `<p class="task">${task.label}</p><p class="q">${esc(b.en)}</p><p class="hint">${esc(b.az)}</p>`, arr.map(t => ({ t })), ci,
+      { en: target.en, az: target.az, tip: TIP[task.t.tense][task.t.form] });
+  },
+  translate(el) {
+    const o = randO(); const b = build(o);
+    const pool = [];
+    TENSES.filter(t => t !== o.tense).forEach(t => pool.push(build({ ...o, tense: t }).en));
+    for (let i = 0; i < 4; i++) { const c = corrupt(o); if (c) pool.push(c.en); }
+    pool.push(build({ ...o, form: o.form === "aff" ? "neg" : "aff" }).en);
+    const { arr, ci } = uniqOpts(b.en, pool);
+    choices(el, `<p class="task">Düzgün tərcüməni seç</p><p class="q">${esc(b.az)}</p>`, arr.map(t => ({ t })), ci, { en: b.en, az: b.az, tip: TIP[o.tense][o.form] });
+  },
+  irregular(el) {
+    const x = rnd(IRR);
+    const pool = [x.b + "ed", x.b.endsWith("e") ? x.b + "d" : x.b + "ed", x.b, ...shuffle(IRR).slice(0, 6).map(y => y.p)].filter(p => p !== x.p);
+    const { arr, ci } = uniqOpts(x.p, pool);
+    choices(el, `<p class="task">Keçmiş forması (V2) hansıdır?</p><p class="q">${esc(x.b)}</p><p class="hint">${esc(x.az)}</p>`, arr.map(t => ({ t })), ci,
+      { en: `${x.b} → ${x.p}`, az: x.az, tip: `Məsələn: Yesterday I ${x.p.split(" / ")[0]}… Amma inkar və sualda yenə V1: I didn't ${x.b}…` });
+  }
+};
+
+/* ---------------- quizzes ---------------- */
+const PRON = ["you", "I", "he", "she", "we", "they", "he", null, "he", "they"];
+const capI = s => s[0].toUpperCase() + s.slice(1);
+function qTense(f) {
+  let o; do { o = randO({ ...f, tense: undefined }); if (Math.random() < .5) o.time = -1; } while (o.time === -1 && ambiguous(o));
+  const b = build(o);
+  return { kind: "mc", task: "Bu hansı zamandır?", q: esc(b.en), options: TENSES.map(t => TNAME[t]), ci: TENSES.indexOf(o.tense), en: b.en, az: b.az, tip: signalWhy(o), tense: o.tense };
+}
+function blankParts(f, typed) {
+  const o = randO({ ...f, form: f.form === "q" || !f.form ? (Math.random() < .6 ? "aff" : "neg") : f.form }); const b = build(o); const v = V[o.v];
+  const vp = b.toks.filter(t => t.r === "aux" || t.r === "v").map(t => t.t).join(" ");
+  const sent = b.toks.map(t => t.r === "aux" ? null : t.r === "v" ? `<span class="blank"></span>${typed ? ` <span class="hint-verb">(${esc(v.b)})</span>` : ""}` : esc(t.t)).filter(x => x !== null).join(" ") + ".";
+  return { o, b, v, vp, sent };
+}
+function qBlank(f) {
+  const { o, b, v, vp, sent } = blankParts(f);
+  const pool = o.form === "aff" ? [v.s, v.b, v.p, "will " + v.b, "will " + v.s, v.irr ? ed(v.b) : null] : ["don't " + v.b, "doesn't " + v.b, "didn't " + v.b, "won't " + v.b, "doesn't " + v.s, "didn't " + v.p, "won't " + v.s];
+  const { arr, ci } = uniqOpts(vp, pool);
+  return { kind: "mc", task: "Boşluğa nə yazılır?", q: sent, hint: b.az, options: arr, ci, en: b.en, az: b.az, tip: TIP[o.tense][o.form], tense: o.tense };
+}
+function qType(f) {
+  const { o, b, vp, sent } = blankParts(f, true);
+  return { kind: "type", task: "Mötərizədəki feli düzgün formada yaz", q: sent, hint: b.az, accept: [vp], en: b.en, az: b.az, tip: TIP[o.tense][o.form], tense: o.tense };
+}
+function qTransform(f) {
+  let o, task;
+  if (f.tense) {
+    o = randO({ form: "aff", s: f.s });
+    if (o.tense === f.tense) { const fm = f.form && f.form !== "aff" ? f.form : rnd(["neg", "q"]); task = { label: fm === "neg" ? "İnkar formasına sal (−)" : "Sual formasına sal (?)", t: { ...o, form: fm } }; }
+    else task = { label: `${TNAME[f.tense]} zamanına keçir`, t: { ...o, tense: f.tense, time: ri(TIMES[f.tense].length) } };
+  } else {
+    o = randO({ form: "aff" });
+    const tasks = [{ label: "İnkar formasına sal (−)", t: { ...o, form: "neg" } }, { label: "Sual formasına sal (?)", t: { ...o, form: "q" } }];
+    TENSES.filter(t => t !== o.tense).forEach(t => tasks.push({ label: `${TNAME[t]} zamanına keçir`, t: { ...o, tense: t, time: ri(TIMES[t].length) } }));
+    task = rnd(tasks);
+  }
+  const b = build(o), target = build(task.t), pool = [];
+  for (let i = 0; i < 8; i++) { const c = corrupt(task.t); if (c) pool.push(c.en); }
+  pool.push(build({ ...task.t, form: task.t.form === "neg" ? "q" : "neg" }).en);
+  const { arr, ci } = uniqOpts(target.en, pool);
+  return { kind: "mc", task: task.label, q: esc(b.en), hint: b.az, options: arr, ci, en: target.en, az: target.az, tip: TIP[task.t.tense][task.t.form], tense: task.t.tense };
+}
+function qTranslate(f) {
+  const o = randO(f); const b = build(o); const pool = [];
+  TENSES.filter(t => t !== o.tense).forEach(t => pool.push(build({ ...o, tense: t }).en));
+  for (let i = 0; i < 5; i++) { const c = corrupt(o); if (c) pool.push(c.en); }
+  pool.push(build({ ...o, form: o.form === "aff" ? "neg" : "aff" }).en);
+  const { arr, ci } = uniqOpts(b.en, pool);
+  return { kind: "mc", task: "Düzgün tərcüməni seç", q: esc(b.az), options: arr, ci, en: b.en, az: b.az, tip: TIP[o.tense][o.form], tense: o.tense };
+}
+function qOrder(f) {
+  const o = randO(f); const b = build(o);
+  return { kind: "order", task: "Sözləri düzgün sıraya düz", q: esc(b.az), hint: `${TNAME[o.tense]} · ${FAZ[o.form]}`, words: b.en.replace(/[.?]$/, "").split(" "), en: b.en, az: b.az, tip: TIP[o.tense][o.form], tense: o.tense };
+}
+function qHunt(f) {
+  const o = randO(f); const b = build(o); const pool = [];
+  for (let i = 0; i < 14 && pool.length < 6; i++) { const c = corrupt(i < 8 ? o : { ...o, form: rnd(FORMS) }); if (c) pool.push(c.en); }
+  const { arr, ci } = uniqOpts(b.en, pool);
+  return { kind: "mc", task: "Hansı cümlə qrammatik cəhətdən düzdür?", q: "", options: arr, ci, en: b.en, az: b.az, tip: TIP[o.tense][o.form], tense: o.tense };
+}
+function qShort(f) {
+  let o; do { o = randO({ ...f, form: "q" }); } while (!PRON[o.s]);
+  const b = build(o), third = SUBJ[o.s].p === 3, pr = PRON[o.s], yes = Math.random() < .5, v = V[o.v];
+  const auxOf = t => ({ present: third ? "does" : "do", past: "did", future: "will" }[t]);
+  const neg = a => ({ do: "don't", does: "doesn't", did: "didn't", will: "won't" }[a]);
+  const say = a => (yes ? "Yes, " : "No, ") + pr + " " + (yes ? a : neg(a)) + ".";
+  const correct = say(auxOf(o.tense));
+  const pool = ["do", "does", "did", "will"].map(say).concat([`Yes, ${pr} ${o.tense === "past" ? v.p : third ? v.s : v.b}.`, `Yes, ${pr} ${pr === "I" ? "am" : pr === "he" || pr === "she" ? "is" : "are"}.`]);
+  const { arr, ci } = uniqOpts(correct, pool);
+  return { kind: "mc", task: yes ? "Müsbət qısa cavab ver (Yes)" : "Mənfi qısa cavab ver (No)", q: esc(b.en), hint: b.az, options: arr, ci, en: correct, az: "", tip: `Qısa cavabda sualdakı köməkçi fel təkrarlanır: ${capI(auxOf(o.tense))} → ${yes ? auxOf(o.tense) : neg(auxOf(o.tense))}.`, tense: o.tense };
+}
+function qIrr() {
+  const x = rnd(IRR);
+  const pool = [x.b.endsWith("e") ? x.b + "d" : x.b + "ed", x.b, ...shuffle(IRR).slice(0, 6).map(y => y.p)].filter(p => p !== x.p);
+  const { arr, ci } = uniqOpts(x.p, pool);
+  return { kind: "mc", task: "Keçmiş forması (V2) hansıdır?", q: esc(x.b), hint: x.az, options: arr, ci, en: `${x.b} → ${x.p}`, az: x.az, tip: "Qeyri-düzgün fellərin V2 forması əzbərlənir.", tense: "past" };
+}
+function qIrrType() {
+  const x = rnd(IRR);
+  return { kind: "type", task: "Bu felin keçmiş formasını (V2) yaz", q: esc(x.b), hint: x.az, accept: x.p.split(" / ").concat(x.p), en: `${x.b} → ${x.p}`, az: x.az, tip: "Qeyri-düzgün fellərin V2 forması əzbərlənir.", tense: "past" };
+}
+const QTYPES = { tense: qTense, blank: qBlank, type: qType, transform: qTransform, translate: qTranslate, order: qOrder, hunt: qHunt, short: qShort, irr: qIrr, irrtype: qIrrType };
+const ALLT = ["tense", "blank", "type", "transform", "translate", "order", "hunt", "short", "irr"];
+const PERT = ["blank", "type", "transform", "translate", "order", "hunt", "short"];
+const QUIZZES = [
+  { id: "level", name: "Səviyyə testi", desc: "24 qarışıq sual. Sonda səviyyəni (A0–A2) və nəyi təkrar etməli olduğunu deyir.", n: 24, types: ALLT, level: true },
+  { id: "present", name: "Present Simple testi", desc: "Yalnız indiki sadə zaman: -s/-es, don't/doesn't, Do/Does.", n: 15, types: PERT, filter: { tense: "present" } },
+  { id: "past", name: "Past Simple testi", desc: "Yalnız keçmiş zaman: V2, didn't, Did, qeyri-düzgün fellər.", n: 15, types: [...PERT, "irr"], filter: { tense: "past" } },
+  { id: "future", name: "Future Simple testi", desc: "Yalnız gələcək zaman: will, won't, Will…?", n: 15, types: PERT, filter: { tense: "future" } },
+  { id: "mixed", name: "Qarışıq imtahan", desc: "Üç zaman qarışıq, 9 növ sual. Əsl imtahan kimi.", n: 20, types: ALLT },
+  { id: "forms", name: "İnkar və sual testi", desc: "Cümləni inkara, suala çevir, qısa cavab ver.", n: 15, types: ["transform", "short", "hunt", "blank"], filter: {} },
+  { id: "write", name: "Yazılı test", desc: "Variant yoxdur: fel formasını özün yazırsan. Ən çətin test budur.", n: 12, types: ["type"] },
+  { id: "irr", name: "Qeyri-düzgün fellər testi", desc: "V2 formalarını seç və yaz: go → went, buy → bought…", n: 15, types: ["irr", "irrtype"] }
+];
+function genQuiz(def) {
+  const n = def.n; let types = []; while (types.length < n) types = types.concat(shuffle(def.types)); types = shuffle(types.slice(0, n));
+  const seen = new Set(), list = [];
+  for (const t of types) {
+    let q, k = 0; do { q = QTYPES[t](def.filter || {}); k++; } while (seen.has(q.en + q.task) && k < 6);
+    seen.add(q.en + q.task); list.push(q);
+  }
+  return list;
+}
+let Q = null;
+function showQuizMenu() {
+  Q = null; $("#quizMenu").hidden = false; $("#quizStage").hidden = true;
+  const res = store.get("quizres", {});
+  $("#quizGrid").innerHTML = QUIZZES.map(d => `<button class="game-card" data-quiz="${d.id}"><h3>${d.name}</h3><p>${d.desc}</p><div class="meta"><span class="gtag">${d.n} sual</span><span>${res[d.id] != null ? "Son nəticə: " + res[d.id] + "%" : "Hələ keçilməyib"}</span></div></button>`).join("");
+}
+function startQuiz(id, list, defOverride) {
+  const def = defOverride || QUIZZES.find(d => d.id === id); if (!def) return;
+  Q = { def, list: list || genQuiz(def), i: 0, res: [], locked: false };
+  $("#quizMenu").hidden = true; const st = $("#quizStage"); st.hidden = false;
+  st.innerHTML = `<div class="stage"><div class="hud"><h3>${esc(def.name)}</h3><span class="pill" id="qProg"></span><button class="btn sm" id="qQuit">Çıx</button></div>
+    <div class="qbar"><i id="qBar" style="width:0"></i></div><div id="qBody"></div><div id="qFb"></div></div>`;
+  $("#qQuit").onclick = showQuizMenu;
+  renderQ(); window.scrollTo({ top: 0 });
+}
+function renderQ() {
+  if (Q.i >= Q.list.length) return quizEnd();
+  const q = Q.list[Q.i]; Q.locked = false;
+  $("#qProg").innerHTML = `<em>Sual</em> ${Q.i + 1} / ${Q.list.length}`;
+  $("#qBar").style.width = (Q.i / Q.list.length * 100) + "%";
+  $("#qFb").innerHTML = "";
+  const el = $("#qBody");
+  let h = `<div class="prompt"><p class="task">${esc(q.task)}</p>${q.q ? `<p class="q">${q.q}</p>` : ""}${q.hint ? `<p class="hint">${esc(q.hint)}</p>` : ""}</div>`;
+  if (q.kind === "mc") h += `<div class="opts">${q.options.map((o, i) => `<button class="opt" data-i="${i}"><kbd>${i + 1}</kbd><span>${esc(o)}</span></button>`).join("")}</div>`;
+  if (q.kind === "type") h += `<form class="type-row" id="qForm"><input type="text" id="qIn" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Cavabı bura yaz"><button class="btn primary" type="submit">Yoxla</button></form>`;
+  if (q.kind === "order") h += `<div class="answer-line" id="qLine"></div><div class="tiles" id="qPool"></div><div class="row"><button class="btn sm" id="qUndo">Geri al</button></div>`;
+  el.innerHTML = h;
+  if (q.kind === "mc") $$(".opt", el).forEach(b => b.onclick = () => {
+    if (Q.locked) return; const i = +b.dataset.i, ok = i === q.ci;
+    $$(".opt", el).forEach(x => x.disabled = true); b.classList.add(ok ? "ok" : "no"); if (!ok) $$(".opt", el)[q.ci].classList.add("ok");
+    qAnswer(ok, q.options[i]);
+  });
+  if (q.kind === "type") {
+    const inp = $("#qIn"); inp.focus({ preventScroll: true });
+    $("#qForm").onsubmit = e => {
+      e.preventDefault(); if (Q.locked) return; const v = inp.value; if (!v.trim()) return;
+      const ok = q.accept.some(a => norm(a) === norm(v)); inp.classList.add(ok ? "ok" : "no"); inp.readOnly = true; qAnswer(ok, v);
+    };
+  }
+  if (q.kind === "order") {
+    const tiles = shuffle(q.words.map((w, i) => ({ w, i }))), picked = [];
+    const pool = $("#qPool"), line = $("#qLine");
+    const draw = () => { pool.innerHTML = tiles.map((t, k) => `<button class="tile${picked.includes(k) ? " used" : ""}" data-k="${k}">${esc(t.w)}</button>`).join(""); line.innerHTML = picked.map((k, j) => `<button class="tile" data-j="${j}">${esc(tiles[k].w)}</button>`).join(""); };
+    pool.onclick = e => { const t = e.target.closest(".tile"); if (!t || Q.locked || t.classList.contains("used")) return; picked.push(+t.dataset.k); draw(); if (picked.length === q.words.length) { const s = picked.map(k => tiles[k].w).join(" "); qAnswer(s === q.words.join(" "), s); } };
+    line.onclick = e => { const t = e.target.closest(".tile"); if (!t || Q.locked) return; picked.splice(+t.dataset.j, 1); draw(); };
+    $("#qUndo").onclick = () => { if (!Q.locked) { picked.pop(); draw(); } };
+    draw();
+  }
+}
+function norm(s) {
+  return String(s).toLowerCase().replace(/[’`]/g, "'").replace(/\s+/g, " ").trim().replace(/[.?!]+$/, "")
+    .replace(/\bwon't\b/g, "will not").replace(/\bdon't\b/g, "do not").replace(/\bdoesn't\b/g, "does not").replace(/\bdidn't\b/g, "did not");
+}
+function qAnswer(ok, given) {
+  if (Q.locked) return; Q.locked = true;
+  const q = Q.list[Q.i]; Q.res.push({ q, ok, given });
+  if (ok) addXP(10);
+  $("#qFb").innerHTML = `<div class="fb ${ok ? "good" : "bad"}"><strong>${ok ? "Düzdür!" : "Səhvdir"}</strong>
+    ${q.en ? `<div class="row" style="gap:6px"><span class="en">${esc(q.en)}</span>${/[a-z]/i.test(q.en) && !q.en.includes("→") ? sayBtn(q.en) : ""}</div>` : ""}
+    ${q.az && q.az !== q.hint ? `<div class="az">${esc(q.az)}</div>` : ""}${q.tip ? `<div class="tip">${esc(q.tip)}</div>` : ""}
+    <div class="row"><button class="btn primary" id="qNext">${Q.i + 1 >= Q.list.length ? "Nəticəni gör" : "Növbəti →"}</button><span class="az-note">və ya Enter</span></div></div>`;
+  $("#qNext").onclick = () => { Q.i++; renderQ(); };
+  setTimeout(() => $("#qNext") && $("#qNext").focus({ preventScroll: true }), 0);
+}
+function quizEnd() {
+  const n = Q.res.length, okN = Q.res.filter(r => r.ok).length, pct = n ? Math.round(okN / n * 100) : 0;
+  const res = store.get("quizres", {}); res[Q.def.id] = pct; store.set("quizres", res);
+  const by = {}; TENSES.forEach(t => by[t] = [0, 0]);
+  Q.res.forEach(r => { if (by[r.q.tense]) { by[r.q.tense][1]++; if (r.ok) by[r.q.tense][0]++; } });
+  const weak = TENSES.filter(t => by[t][1]).sort((a, b) => by[a][0] / by[a][1] - by[b][0] / by[b][1])[0];
+  let label, advice;
+  if (pct < 40) { label = "A0 · Başlanğıc"; advice = "Düsturlardan başla: Dərslər bölməsini oxu və Cümlə maşınında 9 formaya bax."; }
+  else if (pct < 65) { label = "A1 · Əsaslar var"; advice = "Əsasları bilirsən. Zəif olduğun zamanın testini ayrıca keç."; }
+  else if (pct < 85) { label = "A2 · Yaxşı"; advice = "Yaxşı nəticədir. Yazılı testi keç və AI müəllimlə səsli danış."; }
+  else { label = "A2+ · Üç zaman möhkəmdir"; advice = "Əla! İndi AI müəllimlə sərbəst danış və cümlələrini uzat."; }
+  const mist = Q.res.filter(r => !r.ok);
+  $("#qBar").style.width = "100%"; $("#qProg").innerHTML = `<em>Bitdi</em> ${okN} / ${n}`; $("#qFb").innerHTML = "";
+  $("#qBody").innerHTML = `<div class="end"><p class="eyebrow">${Q.def.level ? "Sənin səviyyən" : "Nəticə"}</p><div class="big-num">${pct}%</div>
+      <p>${okN} / ${n} düzgün cavab</p>${Q.def.level ? `<h3 style="font-size:22px">${label}</h3>` : ""}<p>${advice}${weak && by[weak][0] < by[weak][1] ? ` Ən çox diqqət lazım olan zaman: <b>${TNAME[weak]}</b>.` : ""}</p></div>
+    ${TENSES.some(t => by[t][1]) ? `<div class="bars">${TENSES.filter(t => by[t][1]).map(t => `<div class="b t-${t}"><b>${TNAME[t].replace(" Simple", "")}</b><div class="track"><i style="width:${Math.round(by[t][0] / by[t][1] * 100)}%"></i></div><span>${by[t][0]}/${by[t][1]}</span></div>`).join("")}</div>` : ""}
+    <div class="row" style="justify-content:center">${mist.length ? `<button class="btn primary" id="qRetry">Səhvləri təkrar et (${mist.length})</button>` : ""}${Q.def.id !== "ai" ? `<button class="btn${mist.length ? "" : " primary"}" id="qNew">Yeni suallarla yenidən</button>` : ""}<button class="btn" id="qBack">Bütün testlər</button></div>
+    ${mist.length ? `<div class="sec-head"><h3 style="font-size:18px">Səhvlərin</h3></div><div class="mlist">${mist.map(r => `<div class="mitem"><span class="eyebrow">${esc(r.q.task)}</span>${r.q.q ? `<span class="qq">${r.q.q}</span>` : ""}<span class="yours">Sənin cavabın: ${esc(r.given)}</span><span class="right">Düzgün: ${esc(r.q.en)}</span>${r.q.tip ? `<span class="why">${esc(r.q.tip)}</span>` : ""}</div>`).join("")}</div>` : ""}`;
+  const def = Q.def;
+  if ($("#qRetry")) $("#qRetry").onclick = () => startQuiz(def.id, mist.map(r => { const q = { ...r.q }; if (q.options) { const o = shuffle(q.options); q.ci = o.indexOf(q.options[q.ci]); q.options = o; } return q; }), { ...def, name: def.name + " · səhvlər" });
+  if ($("#qNew")) $("#qNew").onclick = () => startQuiz(def.id);
+  $("#qBack").onclick = showQuizMenu;
+}
+document.addEventListener("keydown", e => {
+  if (!Q || $("#v-quiz").hidden) return;
+  if (e.key === "Enter" && $("#qNext") && document.activeElement?.id !== "qIn") { e.preventDefault(); $("#qNext").click(); return; }
+  if (e.key === "Enter" && $("#qNext") && document.activeElement?.id === "qIn" && Q.locked) { e.preventDefault(); $("#qNext").click(); return; }
+  if (/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName)) return;
+  const n = parseInt(e.key, 10); if (n >= 1 && n <= 4) { const o = $$("#qBody .opt")[n - 1]; if (o && !o.disabled) o.click(); }
+});
+$("#quizGrid").addEventListener("click", e => { const b = e.target.closest("[data-quiz]"); if (b) { e.stopPropagation(); startQuiz(b.dataset.quiz); } });
+async function makeAiQuiz() {
+  const note = $("#aiQuizNote"), btn = $("#aiQuizBtn");
+  if (!SAMPLE) { note.textContent = "AI üçün əvvəl \"AI müəllim\" bölməsində pulsuz Gemini açarını daxil et."; return; }
+  const topic = $("#aiTopic").value.trim() || "everyday life";
+  btn.disabled = true; note.textContent = "Test hazırlanır… (adətən 10–30 saniyə)";
+  const prompt = `Create a 10-question multiple-choice English grammar quiz for a beginner whose native language is Azerbaijani.
+Grammar focus: Present Simple, Past Simple and Future Simple (will) — ${$("#aiTense").value}. Topic of the sentences: ${topic}.
+Mix question styles: fill the blank (use ___ for the blank), choose the correct sentence, choose the negative or question form, choose the short answer.
+Each question has exactly 4 options and exactly one correct option. Wrong options should be typical learner mistakes.
+Reply with only a JSON array of 10 objects like:
+{"q":"She ___ to school yesterday.","az":"O dünən məktəbə getdi.","options":["go","goes","went","will go"],"answer":2,"explain":"yesterday → Past Simple, go → went.","tense":"past"}
+"az" is a short Azerbaijani translation or instruction, "explain" is one short Azerbaijani sentence, "tense" is "present", "past" or "future".`;
+  try {
+    const data = await SAMPLE.json(prompt, { modelTier: "quick", cache: false });
+    const list = (Array.isArray(data) ? data : []).filter(x => x && typeof x.q === "string" && Array.isArray(x.options) && x.options.length === 4 && x.options.every(o => typeof o === "string") && Number.isInteger(x.answer) && x.answer >= 0 && x.answer < 4)
+      .map(x => { const opts = shuffle(x.options); const correct = x.options[x.answer]; return { kind: "mc", task: "Düzgün variantı seç", q: esc(x.q), hint: typeof x.az === "string" ? x.az : "", options: opts, ci: opts.indexOf(correct), en: x.q.includes("___") ? x.q.replace(/_{3,}/, correct) : correct, az: "", tip: typeof x.explain === "string" ? x.explain : "", tense: TENSES.includes(x.tense) ? x.tense : null }; });
+    if (list.length < 3) throw { code: "invalid_json" };
+    note.textContent = "";
+    startQuiz("ai", list, { id: "ai", name: "AI testi: " + topic.slice(0, 40), n: list.length });
+  } catch (e) {
+    note.textContent = e && e.code === "not_granted" ? "Claude-a müraciət icazəsi verilmədi." : e && e.code === "rate_limited" ? "Çox sürətli sorğu, bir az gözlə." : "Test yaradıla bilmədi. Bir də cəhd et.";
+  } finally { btn.disabled = false; }
+}
+$("#aiQuizBtn").onclick = makeAiQuiz;
+
+/* ---------------- AI tutor ---------------- */
+const CHAT_RULES = `You are a warm, patient English tutor inside a learning app called "Üç Zaman". The learner is a native Azerbaijani speaker at beginner level who is learning to build sentences in three tenses: Present Simple, Past Simple and Future Simple (will).
+Rules:
+- Explain in Azerbaijani (Latin alphabet). Write English examples in English.
+- Keep every reply short: about 120 words at most, unless the learner asks for a list of examples.
+- When the learner writes an English sentence, first say whether it is correct (✓ or ✗), give the corrected sentence, name its tense, and explain the mistake in one sentence using the formula (He/She/It + V-s; don't/doesn't + V1; V2; didn't + V1; will + V1).
+- Plain text only: no markdown, no tables, no headings, no asterisks. Short lines and numbered lists are fine.
+- When asked for examples, give numbered English sentences, each followed by the Azerbaijani translation in parentheses.
+- End most replies with one small task: ask the learner to write one sentence in a named tense and form (positive, negative or question) about everyday life.
+- Stay on English learning; if the topic drifts, gently bring it back.`;
+const callRules = topic => `You are on a friendly voice call with a beginner English learner whose native language is Azerbaijani. Topic: ${topic}.
+Speak only simple English (A1-A2 level). Every reply is 1 to 3 short sentences, under 40 words in total.
+If the learner made a grammar mistake, first correct only the most important one in a kind way, for example: "Good! We say: I went to the park."
+Then ask exactly one question that makes the learner answer in Present Simple, Past Simple or Future Simple. Rotate between the three tenses.
+If the learner seems lost, rephrase with easier words. No emoji, no lists, no markdown: your words are read aloud.`;
+const QUICK = [
+  "Present, Past və Future Simple arasındakı fərqi sadə izah et.",
+  "Past Simple-da 8 nümunə cümlə ver (tərcümə ilə).",
+  "Mənə 5 cümlə ver, onları inkar və sual formasına salım. Sonra cavablarımı yoxla.",
+  "'go' felini 3 zamanda və 3 formada göstər.",
+  "Ən vacib 10 qeyri-düzgün feli nümunə ilə öyrət.",
+  "Kafedə rol oyunu oynayaq: sən ofisiantsan, mən müştəri.",
+  "Mənə səviyyəmi yoxlamaq üçün 5 suallıq kiçik test ver."
+];
+let SAMPLE = null, aiReady = false;
+const chatTurns = [];
+function setStatus(state, text) { const s = $("#aiStatus"); s.className = "status " + state; s.lastElementChild.textContent = text; }
+function addMsg(who, text, wait) {
+  const m = document.createElement("div"); m.className = "msg " + who + (wait ? " wait" : ""); m.textContent = text;
+  $("#chat").appendChild(m); $("#chat").scrollTop = $("#chat").scrollHeight; return m;
+}
+const errText = e => ({ not_granted: "Claude-a müraciət icazəsi verilmədi. Artifaktın Permissions menyusundan icazə verə bilərsən.", rate_limited: "Çox sürətli sorğu və ya pulsuz limit doldu. Bir az gözlə və yenidən yaz.", cancelled: "Dayandırıldı.", bad_key: "Gemini açarı və ya model adı qəbul olunmadı. Sağdakı bölmədən yoxla.", network: "İnternet bağlantısını yoxla." }[e && e.code] || "Cavab alınmadı. Bir azdan yenidən cəhd et.");
+let chatBusy = false;
+async function sendChat(text) {
+  text = text.trim(); if (!text || chatBusy) return;
+  if (!SAMPLE) { toast("AI üçün sağdakı bölmədən pulsuz açar daxil et"); return; }
+  chatBusy = true; $("#chatSend").disabled = true;
+  addMsg("me", text); chatTurns.push({ role: "user", content: text });
+  const bubble = addMsg("ai", "Düşünür…", true);
+  try {
+    const turns = [{ role: "user", content: CHAT_RULES }, ...chatTurns.slice(-16)];
+    const { text: ans } = await SAMPLE(turns, { cache: false, modelTier: "quick", onText: ({ text }) => { bubble.classList.remove("wait"); bubble.textContent = text; $("#chat").scrollTop = $("#chat").scrollHeight; } });
+    bubble.classList.remove("wait"); bubble.textContent = ans;
+    chatTurns.push({ role: "assistant", content: ans });
+    addXP(5);
+  } catch (e) {
+    bubble.classList.remove("wait"); bubble.textContent = (e && e.text) || errText(e);
+    if (e && e.code === "not_granted") setStatus("off", "İcazə yoxdur");
+    chatTurns.pop();
+  } finally { chatBusy = false; $("#chatSend").disabled = false; }
+}
+function initTutor() {
+  addMsg("ai", "Salam! Mən sənin ingilis dili müəlliminəm.\nMənə istənilən cümlə yaz, yoxlayım. Məsələn: \"She go to school yesterday\".\nVə ya sağdakı hazır suallardan birini seç.");
+  $("#quick").innerHTML = QUICK.map(q => `<button>${esc(q)}</button>`).join("");
+  $("#quick").onclick = e => { const b = e.target.closest("button"); if (b) { setMode("chat"); sendChat(b.textContent); } };
+  $("#chatForm").addEventListener("submit", e => { e.preventDefault(); const v = $("#chatIn").value; $("#chatIn").value = ""; sendChat(v); });
+  $("#chatIn").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("#chatForm").requestSubmit(); } });
+  $("#diaryBtn").onclick = () => {
+    const p = $("#dPast").value.trim(), r = $("#dPres").value.trim(), f = $("#dFut").value.trim();
+    if (!p && !r && !f) { toast("Ən azı bir cümlə yaz"); return; }
+    setMode("chat");
+    sendChat(`Gündəliyimi yoxla. Hər cümlə üçün ✓/✗, düzgün variant və qısa izah ver:\nDünən (Past Simple): ${p || "-"}\nAdətən (Present Simple): ${r || "-"}\nSabah (Future Simple): ${f || "-"}`);
+  };
+  $("#tMode").onclick = e => { const b = e.target.closest("button"); if (b) setMode(b.dataset.v); };
+  use("sample").then(s => {
+    if (s) { SAMPLE = s; aiReady = true; setStatus("on", "Claude · hazırdır"); return; }
+    const key = store.get("gkey", "");
+    if (key) { SAMPLE = geminiSample(key, store.get("gmodel", GEM_DEFAULT)); setStatus("on", "Gemini · hazırdır"); }
+    else setStatus("off", "Açar lazımdır");
+    showKeyBox(!!key);
+  });
+  initCall();
+}
+/* outside claude.ai: free Google Gemini key, stored only in this browser */
+const GEM_DEFAULT = "gemini-2.5-flash";
+function geminiSample(key, model) {
+  async function call(input, opts = {}) {
+    const turns = typeof input === "string" ? [{ role: "user", content: input }] : input;
+    const contents = [];
+    for (const t of turns) {
+      const role = t.role === "assistant" ? "model" : "user", last = contents[contents.length - 1];
+      if (last && last.role === role) last.parts[0].text += "\n\n" + t.content; else contents.push({ role, parts: [{ text: t.content }] });
+    }
+    let r;
+    try {
+      r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
+        method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": key }, signal: opts.signal,
+        body: JSON.stringify({ contents, generationConfig: opts.json ? { responseMimeType: "application/json" } : {} })
+      });
+    } catch (e) { throw { code: "network", message: String(e) }; }
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok) throw { code: r.status === 429 ? "rate_limited" : (r.status === 400 || r.status === 401 || r.status === 403 || r.status === 404) ? "bad_key" : "upstream", message: (data.error && data.error.message) || "" };
+    const text = ((data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts) || []).map(p => p.text || "").join("");
+    if (opts.onText) opts.onText({ text, delta: text });
+    return { text, truncated: false };
+  }
+  call.json = async (input, opts = {}) => {
+    const { text } = await call(input, { ...opts, onText: null, json: true });
+    const fence = text.match(/```(?:json)?\s*([\s\S]*?)```/);
+    try { return JSON.parse((fence ? fence[1] : text).trim()); } catch {}
+    const a = text.indexOf("["), b = text.lastIndexOf("]");
+    if (a >= 0 && b > a) { try { return JSON.parse(text.slice(a, b + 1)); } catch {} }
+    throw { code: "invalid_json", text };
+  };
+  return call;
+}
+function showKeyBox(hasKey) {
+  $(".side").insertAdjacentHTML("afterbegin", `<div class="panel" id="keyBox">
+    <h3>Pulsuz AI açarı (Google Gemini)</h3>
+    <p class="az-note">Səhifə claude.ai xaricində açılıb. AI müəllim üçün pulsuz açar al: <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> səhifəsində "Create API key" düyməsinə bas, açarı bura yapışdır. Açar yalnız bu brauzerdə saxlanılır.</p>
+    <label class="f" for="gKey">API açarı<input type="password" id="gKey" autocomplete="off" placeholder="${hasKey ? "Saxlanılıb ••••••" : "AIza…"}"></label>
+    <label class="f" for="gModel">Model<input type="text" id="gModel" value="${esc(store.get("gmodel", GEM_DEFAULT))}"></label>
+    <div class="row"><button class="btn primary" id="gSave">Yadda saxla</button><button class="btn" id="gDel">Açarı sil</button></div></div>`);
+  $("#gSave").onclick = () => {
+    const k = $("#gKey").value.trim() || store.get("gkey", ""), m = $("#gModel").value.trim() || GEM_DEFAULT;
+    if (!k) { toast("Əvvəl açarı yapışdır"); return; }
+    store.set("gkey", k); store.set("gmodel", m); $("#gKey").value = ""; $("#gKey").placeholder = "Saxlanılıb ••••••";
+    SAMPLE = geminiSample(k, m); setStatus("on", "Gemini · hazırdır"); toast("Açar saxlanıldı");
+  };
+  $("#gDel").onclick = () => { store.set("gkey", ""); SAMPLE = null; $("#gKey").placeholder = "AIza…"; setStatus("off", "Açar lazımdır"); toast("Açar silindi"); };
+}
+/* browser speech recognition when the platform dictation is absent */
+function webSpeechDict() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR) return null;
+  let rec = null; const h = { p: [], f: [], s: [] }; const emit = (k, e) => h[k].forEach(fn => fn(e));
+  return {
+    start(opts = {}) {
+      return new Promise((res, rej) => {
+        try {
+          const r = new SR(); rec = r; r.lang = "en-US"; r.interimResults = true; r.continuous = true;
+          r.onstart = () => { emit("s", { state: "listening" }); res(); };
+          r.onresult = e => { let interim = ""; for (let i = e.resultIndex; i < e.results.length; i++) { const x = e.results[i]; if (x.isFinal) emit("f", { text: " " + x[0].transcript.trim() }); else interim += x[0].transcript; } emit("p", { text: interim }); };
+          r.onerror = e => { if (rec !== r) return; rec = null; const code = e.error === "not-allowed" || e.error === "service-not-allowed" ? "not_granted" : e.error === "no-speech" || e.error === "aborted" ? "stopped" : "upstream_error"; emit("s", { state: "idle", reason: code }); rej({ code }); };
+          r.onend = () => { if (rec !== r) return; rec = null; emit("s", { state: "idle", reason: "stopped" }); };
+          emit("s", { state: "starting" }); r.start();
+        } catch { rej({ code: "unavailable" }); }
+      });
+    },
+    stop() { if (rec) rec.stop(); return Promise.resolve(); },
+    onPartial(fn) { h.p.push(fn); return () => {}; }, onFinal(fn) { h.f.push(fn); return () => {}; }, onState(fn) { h.s.push(fn); return () => {}; }
+  };
+}
+function setMode(m) {
+  $$("#tMode button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === m ? "true" : "false"));
+  $("#chatPane").hidden = m !== "chat"; $("#callPane").hidden = m !== "call";
+}
+
+/* voice call */
+let DICT = null, callOn = false, callTurns = [], listening = false, heard = "", callBusy = false;
+function orb(state, label) { $("#orb").className = "orb " + state; $("#callState").textContent = label; }
+function addLine(who, text) {
+  const m = document.createElement("div"); m.className = "msg " + (who === "me" ? "me" : "ai"); m.textContent = text;
+  const t = $("#transcript"); t.prepend(m);
+}
+function initCall() {
+  use("dictation").then(d => {
+    DICT = d || webSpeechDict();
+    if (DICT && !$("#callPane").hidden && callOn) { $("#micBtn").hidden = false; $("#callForm").hidden = true; }
+    d = DICT;
+    if (!d) { $("#micNote").hidden = false; $("#micNote").textContent = "Səsli giriş bu brauzerdə yoxdur (Chrome və ya Claude desktop lazımdır). Cavabını yaz, müəllim səslə cavab verəcək."; return; }
+    d.onPartial(({ text }) => { $("#partial").textContent = (heard + " " + text).trim(); });
+    d.onFinal(({ text }) => { heard = (heard ? heard + text : text.trimStart()); $("#partial").textContent = heard; });
+    d.onState(({ state, reason }) => {
+      listening = state === "listening" || state === "starting";
+      $("#micBtn").classList.toggle("on", state !== "idle");
+      if (state === "listening") orb("listening", "Səni dinləyirəm… bitirəndə düyməyə yenə bas");
+      if (state === "idle") {
+        const said = heard.trim(); heard = "";
+        if (reason === "unavailable" || reason === "not_granted") { $("#micBtn").hidden = true; $("#callForm").hidden = false; $("#micNote").hidden = false; $("#micNote").textContent = "Mikrofon əlçatan deyil. Cavabını yaz."; }
+        if (said && callOn) callSend(said); else if (callOn && !callBusy) orb("", "Danışmaq üçün mikrofona bas");
+      }
+    });
+  });
+  onTtsState = st => { if (!callOn) return; if (st === "speaking") orb("speaking", "Müəllim danışır…"); };
+  $("#callStart").onclick = startCall;
+  $("#callEnd").onclick = endCall;
+  $("#micBtn").onclick = () => {
+    if (!DICT || callBusy) return;
+    if (listening) { DICT.stop().catch(() => {}); return; }
+    stopSpeak(); heard = ""; $("#partial").textContent = "";
+    DICT.start({ language: "en" }).catch(e => {
+      if (e && e.code === "unavailable") { DICT.start().catch(() => {}); return; }
+      if (e && (e.code === "not_granted")) { $("#micBtn").hidden = true; $("#callForm").hidden = false; }
+      if (e && e.code !== "stopped" && e.code !== "dismissed") toast("Mikrofon işləmədi, cavabını yaz");
+    });
+  };
+  $("#callForm").addEventListener("submit", e => { e.preventDefault(); const v = $("#callIn").value.trim(); $("#callIn").value = ""; if (v) callSend(v); });
+}
+async function startCall() {
+  if (!SAMPLE) { toast("AI üçün sağdakı bölmədən pulsuz açar daxil et"); return; }
+  callOn = true; callTurns = [{ role: "user", content: callRules($("#callTopic").value) + "\n\nStart the call now: say hello warmly and ask the first easy question." }];
+  $("#transcript").innerHTML = ""; $("#callStart").hidden = true; $("#callEnd").hidden = false; $("#callTopic").disabled = true;
+  $("#micBtn").hidden = !DICT; $("#callForm").hidden = !!DICT;
+  await aiTurn();
+}
+function endCall() {
+  callOn = false; stopSpeak(); if (DICT && listening) DICT.stop().catch(() => {});
+  $("#callStart").hidden = false; $("#callEnd").hidden = true; $("#micBtn").hidden = true; $("#callForm").hidden = true; $("#callTopic").disabled = false;
+  $("#partial").textContent = ""; orb("", "Zəng bitdi. Yenidən başlamaq istəyirsən?");
+}
+async function callSend(text) {
+  if (callBusy || !callOn) return;
+  addLine("me", text); $("#partial").textContent = "";
+  callTurns.push({ role: "user", content: text });
+  addXP(3);
+  await aiTurn();
+}
+async function aiTurn() {
+  callBusy = true; orb("thinking", "Düşünür…");
+  try {
+    const turns = callTurns.length > 13 ? [callTurns[0], ...callTurns.slice(-12)] : callTurns;
+    const { text } = await SAMPLE(turns, { cache: false, modelTier: "quick" });
+    if (!callOn) return;
+    callTurns.push({ role: "assistant", content: text }); addLine("ai", text);
+    callBusy = false;
+    orb("speaking", "Müəllim danışır…");
+    await speak(text, { language: "en" });
+    if (callOn && !listening) orb("", DICT ? "Danışmaq üçün mikrofona bas" : "Cavabını yaz");
+  } catch (e) {
+    callBusy = false;
+    orb("", errText(e));
+    if (callTurns[callTurns.length - 1].role === "user" && callTurns.length > 1) callTurns.pop();
+  }
+}
+
+/* ---------------- boot ---------------- */
+renderLessons(); initMachine(); initBank(); initTutor(); showMenu();
+go(location.hash.slice(1) || "learn", false);
+</script>
+
+</body>
+</html>
