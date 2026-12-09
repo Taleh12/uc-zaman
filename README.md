@@ -27,9 +27,9 @@ Sonra Chrome-da `http://localhost:8790/#tutor` aç. Səhifə Ollama-nı özü ta
 
 ## Səsli zəng
 
-Görüntülü görüş kimi işləyir: mikrofon açıq qalır, sən danışıb susanda (~1.5 saniyə) Emma cavab verir.
+Görüntülü görüş kimi işləyir: mikrofon açıq qalır, sən susandan 10 saniyə sonra cavabın Emmaya gedir, fikirləşməyə vaxtın olur. Tez göndərmək üçün danışıb qurtaranda **Space** bas.
 
 - **Mövzu:** sərbəst söhbət, öz mövzun və ya hazır mövzulardan biri.
-- **Düymələr:** mikrofon (Space), kamera, altyazı, ipucu ("nə deyə bilərəm?"), söhbət yazısı, zəngi bitir.
+- **Düymələr:** mikrofon, kamera, altyazı, ipucu ("nə deyə bilərəm?"), söhbət yazısı, zəngi bitir.
 - Emmanın sözünü kəsmək üçün onun kafelinə bas.
 - Səsi tanımaq üçün Chrome tövsiyə olunur. Səsləndirmə macOS-un öz səsləri ilə işləyir.

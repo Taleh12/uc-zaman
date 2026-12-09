@@ -281,7 +281,7 @@ textarea{resize:vertical;min-height:44px}
 .unavail{padding:18px;font-size:14px;color:var(--muted)}
 .call{padding:28px 16px;display:flex;flex-direction:column;align-items:center;gap:16px;min-height:min(56vh,520px);justify-content:center;text-align:center}
 .call-preview{width:min(420px,100%);aspect-ratio:16/10;border-radius:18px;background:#1b2220;display:grid;place-items:center;position:relative;overflow:hidden}
-.call-preview .mav{width:96px}
+.call-preview .mav{width:150px}
 .call-preview small{position:absolute;left:12px;bottom:10px;color:#cfd9d4;font-size:12.5px;font-weight:600}
 @keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.08);opacity:.5}}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -298,7 +298,12 @@ textarea{resize:vertical;min-height:44px}
 .meet-stage{flex:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;align-content:center;min-height:0;min-width:0}
 .mtile{position:relative;background:var(--m-tile);border-radius:18px;aspect-ratio:16/10;max-height:100%;display:grid;place-items:center;overflow:hidden;outline:3px solid transparent;outline-offset:-3px;transition:outline-color .15s}
 .mtile.talk{outline-color:var(--m-talk)}
-.mav{width:min(32%,128px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-family:var(--f-display);font-weight:700;font-size:clamp(24px,4vw,44px);background:#3b6e5c;color:#fff;transition:box-shadow .08s linear}
+.mav{width:min(42%,180px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-family:var(--f-display);font-weight:700;font-size:clamp(24px,4vw,44px);background:#3b6e5c;color:#fff;transition:box-shadow .08s linear}
+.mav.face{background:#f0c4a4;overflow:hidden}
+.mav.face svg{width:100%;height:100%;display:block}
+.mav.face .mouth{transform-box:fill-box;transform-origin:center}
+.mtile.talk .mav.face .mouth{animation:talk .22s ease-in-out infinite alternate}
+@keyframes talk{from{transform:scaleY(.5)}to{transform:scaleY(1.6)}}
 .mav.me{background:#6a4f8c;font-size:clamp(16px,2.4vw,26px)}
 .mtile.talk .mav:not(.me){animation:ring 1.2s ease-in-out infinite}
 .mtile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
@@ -570,16 +575,16 @@ textarea{resize:vertical;min-height:44px}
           <label class="f" for="callCustom" id="callCustomWrap" style="width:min(320px,100%)" hidden>Mövzunu yaz (ingiliscə və ya azərbaycanca)
             <input type="text" id="callCustom" maxlength="80" placeholder="məs: football, job interview, my city">
           </label>
-          <div class="call-preview"><div class="mav">E</div><small>Emma · ingilis dili müəllimi</small></div>
+          <div class="call-preview"><div class="mav face" aria-hidden="true"></div><small>Emma · ingilis dili müəllimi</small></div>
           <button class="btn primary" id="callStart">Zəngə qoşul</button>
-          <p class="az-note" id="micNote">Görüntülü görüş kimi işləyir: mikrofon açıq qalır, sən danışıb susanda Emma cavab verir. Düymə basmağa ehtiyac yoxdur. Ən yaxşı Chrome-da işləyir. Boşluq (Space) düyməsi mikrofonu söndürüb yandırır.</p>
+          <p class="az-note" id="micNote">Görüntülü görüş kimi işləyir: mikrofon açıq qalır, sən danışıb susanda Emma cavab verir. Düymə basmağa ehtiyac yoxdur. Ən yaxşı Chrome-da işləyir. Sən susandan 10 saniyə sonra cavabın Emmaya gedir, ona görə fikirləşməyə vaxtın var. Danışıb qurtaranda Space bas, cavab dərhal getsin. Heç nə deməmisənsə, Space mikrofonu söndürüb yandırır.</p>
         </div>
       </div>
       <div class="meet" id="meet" hidden role="dialog" aria-modal="true" aria-label="Səsli zəng">
         <header class="meet-top"><span class="meet-rec"></span><b id="meetTopic"></b><span id="meetTime">00:00</span><span class="meet-ai" id="meetAi"></span></header>
         <div class="meet-body">
           <div class="meet-stage">
-            <div class="mtile" id="tileAi"><div class="mav">E</div><div class="mname">Emma · müəllim</div><div class="mstate" id="aiState"></div></div>
+            <div class="mtile" id="tileAi"><div class="mav face" aria-hidden="true"></div><div class="mname">Emma · müəllim</div><div class="mstate" id="aiState"></div></div>
             <div class="mtile" id="tileMe"><video id="camVid" autoplay muted playsinline hidden></video><div class="mav me" id="meAv">Sən</div><div class="mname">Sən<svg id="meMuted" hidden viewBox="0 0 24 24" aria-label="səssiz"><path fill="currentColor" d="M19 11h-1.7c0 .74-.16 1.43-.43 2.05l1.23 1.23A6.9 6.9 0 0 0 19 11zm-4 .16V5a3 3 0 0 0-5.9-.78zM4.27 3 3 4.27l6 6V11a3 3 0 0 0 4.5 2.6l1.66 1.66A5 5 0 0 1 7 11H5a7 7 0 0 0 6 6.9V21h2v-3.1a6.9 6.9 0 0 0 2.5-.9L19.73 21 21 19.73z"/></svg></div><div class="mstate" id="meState"></div></div>
           </div>
           <aside class="meet-side" id="meetSide" hidden>
@@ -591,7 +596,7 @@ textarea{resize:vertical;min-height:44px}
         <div class="meet-cc" id="meetCC" aria-live="polite"></div>
         <div class="meet-hint" id="meetHint" hidden></div>
         <footer class="meet-bar">
-          <button class="mbtn" id="mMic" title="Mikrofon (Space)" aria-label="Mikrofon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-2.1A7 7 0 0 0 19 12z"/></svg></button>
+          <button class="mbtn" id="mMic" title="Mikrofon" aria-label="Mikrofon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-2.1A7 7 0 0 0 19 12z"/></svg></button>
           <button class="mbtn off" id="mCam" title="Kamera" aria-label="Kamera"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11z"/></svg></button>
           <button class="mbtn lit" id="mCC" title="Altyazı" aria-label="Altyazı">CC</button>
           <button class="mbtn" id="mHint" title="İpucu: nə deyə bilərəm?" aria-label="İpucu"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 21h6v-1.5H9zm3-19a7 7 0 0 0-4 12.74V17.5h8v-2.76A7 7 0 0 0 12 2z"/></svg></button>
@@ -1589,7 +1594,7 @@ function setMode(m) {
 }
 
 /* voice call: meeting-style room with hands-free turn taking */
-const SILENCE_MS = 1500;          // pause that ends the learner's turn
+const SILENCE_MS = 10000;         // pause that ends the learner's turn (long, so beginners can think mid-sentence)
 const RELISTEN_MS = 250;          // gap before re-arming the mic after an empty turn
 const MAX_MIC_FAILS = 3;          // consecutive recognition errors before falling back to typing
 const CALL_MAX_TOKENS = 90;       // keeps replies short, so the small local model answers fast
@@ -1618,7 +1623,33 @@ function toggleSide(force) {
 }
 function syncMicBtn() { $("#mMic").classList.toggle("off", !CALL.mic); $("#meMuted").hidden = CALL.mic; if (!CALL.mic) setMeState("Səssiz"); }
 
+/* Emma's illustrated portrait (original drawing, not a real person) */
+const EMMA_SVG = `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+  <rect width="120" height="120" fill="#f0c4a4"/>
+  <path d="M30 58c0-24 13-38 30-38s30 14 30 38v46H30z" fill="#2b1a14"/>
+  <path d="M16 120c2-18 19-26 44-26s42 8 44 26z" fill="#2f7d6d"/>
+  <path d="M52 80h16v15c0 4-16 4-16 0z" fill="#d49a76"/>
+  <ellipse cx="60" cy="60" rx="21" ry="25" fill="#e8b48f"/>
+  <circle cx="39.5" cy="62" r="3.5" fill="#e0a986"/><circle cx="80.5" cy="62" r="3.5" fill="#e0a986"/>
+  <circle cx="39.5" cy="69" r="2.2" fill="#e8c35a"/><circle cx="80.5" cy="69" r="2.2" fill="#e8c35a"/>
+  <path d="M38 56c0-20 10-30 24-30 13 0 22 9 22 26-6-8-14-14-26-15-6 6-12 13-20 19z" fill="#2b1a14"/>
+  <path d="M38 52c-3 14-2 30 2 46l6-2c-4-13-5-27-3-41z" fill="#2b1a14"/>
+  <path d="M82 52c3 14 2 30-2 46l-6-2c4-13 5-27 3-41z" fill="#2b1a14"/>
+  <g fill="none" stroke="#2b1a14" stroke-linecap="round">
+    <path d="M46.5 52.5q5.5-3.2 11 0" stroke-width="1.8"/><path d="M62.5 52.5q5.5-3.2 11 0" stroke-width="1.8"/>
+  </g>
+  <path d="M47 59q5-4 10 0q-5 3.6-10 0z" fill="#fff"/><path d="M63 59q5-4 10 0q-5 3.6-10 0z" fill="#fff"/>
+  <circle cx="52" cy="59" r="2.3" fill="#5f7f4f"/><circle cx="68" cy="59" r="2.3" fill="#5f7f4f"/>
+  <circle cx="52" cy="59" r="1" fill="#141414"/><circle cx="68" cy="59" r="1" fill="#141414"/>
+  <g fill="none" stroke="#2b1a14" stroke-width="1.3" stroke-linecap="round">
+    <path d="M46.3 58.8q5.7-4.8 11.4 0"/><path d="M62.3 58.8q5.7-4.8 11.4 0"/>
+  </g>
+  <path d="M59.6 63c-1.6 4-1.4 6 1.6 6.6" fill="none" stroke="#c98a68" stroke-width="1.3" stroke-linecap="round"/>
+  <circle cx="46.5" cy="70" r="4" fill="#e8907e" opacity=".35"/><circle cx="73.5" cy="70" r="4" fill="#e8907e" opacity=".35"/>
+  <path class="mouth" d="M53 76q7 6 14 0q-7 1.6-14 0z" fill="#b24a55"/>
+</svg>`;
 function initCall() {
+  $$(".mav.face").forEach(el => { el.innerHTML = EMMA_SVG; });
   use("dictation").then(d => {
     DICT = d || webSpeechDict();
     if (!DICT) { $("#micNote").textContent = "Bu brauzerdə səsi tanıma yoxdur (Chrome lazımdır). Zəngdə cavabını yaza bilərsən, Emma səslə cavab verəcək."; return; }
@@ -1644,7 +1675,7 @@ function initCall() {
   document.addEventListener("keydown", e => {
     if (!CALL.on) return;
     if (e.key === "Escape" && !$("#meetSide").hidden) { toggleSide(false); return; }
-    if (e.code === "Space" && !e.target.closest("input,textarea,button,select")) { e.preventDefault(); toggleMic(); }
+    if (e.code === "Space" && !e.target.closest("input,textarea,button,select")) { e.preventDefault(); if (!e.repeat) spaceKey(); }
   });
 }
 function wireDictation(d) {
@@ -1685,6 +1716,12 @@ function stopListening(discard) {
   clearTimeout(CALL.silence);
   if (discard) { CALL.heard = ""; CALL.partial = ""; if (CALL.phase === "listen") CALL.phase = "idle"; }
   if (listening && DICT) DICT.stop().catch(() => {});
+}
+/* Space sends what was said right away; with nothing said yet it mutes or unmutes */
+function spaceKey() {
+  const said = (CALL.heard + " " + CALL.partial).trim();
+  if (CALL.phase === "listen" && said && listening && DICT) { clearTimeout(CALL.silence); DICT.stop().catch(() => {}); return; }
+  toggleMic();
 }
 function micUnavailable() {
   CALL.mic = false; CALL.phase = "idle"; syncMicBtn(); toggleSide(true);
