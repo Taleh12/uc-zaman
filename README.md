@@ -13,18 +13,23 @@
 
 ## İşə salmaq
 
-Quraşdırma tələb olunmur. Səhifə tək bir `index.html` faylıdır:
+Səhifə tək bir `index.html` faylıdır. AI müəllim kompüterindəki pulsuz yerli model ([Ollama](https://ollama.com)) ilə işləyir: açar, internet və ödəniş lazım deyil.
 
-- **Onlayn:** GitHub Pages linkini aç.
-- **Kompüterdə:** `index.html` faylını brauzerdə aç.
+```bash
+ollama serve                      # Ollama işləmirsə
+ollama pull llama3.2:3b           # bir dəfəlik, ~2 GB
+python3 -m http.server 8790       # layihə qovluğunda
+```
 
-## AI müəllim (pulsuz)
+Sonra Chrome-da `http://localhost:8790/#tutor` aç. Səhifə Ollama-nı özü tapır.
 
-claude.ai xaricində AI müəllim pulsuz **Google Gemini** açarı ilə işləyir:
+> Səhifəni `localhost` üzərindən aç, faylı birbaşa (`file://`) açma: brauzer Ollama-ya müraciətə və mikrofona yalnız `localhost`-da icazə verir.
 
-1. [aistudio.google.com/apikey](https://aistudio.google.com/apikey) səhifəsini aç və "Create API key" düyməsinə bas.
-2. Səhifədə **AI müəllim** bölməsinə keç, açarı yapışdır və "Yadda saxla" düyməsinə bas.
+## Səsli zəng
 
-Açar yalnız sənin brauzerində (localStorage) saxlanılır və heç yerə göndərilmir. Yeganə istisna Google-un öz API-sidir. Model adı tutmasa, bölmədə dəyişə bilərsən.
+Görüntülü görüş kimi işləyir: mikrofon açıq qalır, sən danışıb susanda (~1.5 saniyə) Emma cavab verir.
 
-Səsli zəng üçün mikrofon tələb olunur və ən yaxşı Chrome və ya Edge brauzerində işləyir. Səslə cavab vermək bütün müasir brauzerlərdə işləyir.
+- **Mövzu:** sərbəst söhbət, öz mövzun və ya hazır mövzulardan biri.
+- **Düymələr:** mikrofon (Space), kamera, altyazı, ipucu ("nə deyə bilərəm?"), söhbət yazısı, zəngi bitir.
+- Emmanın sözünü kəsmək üçün onun kafelinə bas.
+- Səsi tanımaq üçün Chrome tövsiyə olunur. Səsləndirmə macOS-un öz səsləri ilə işləyir.
